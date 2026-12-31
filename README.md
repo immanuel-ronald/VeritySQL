@@ -264,3 +264,55 @@ Never substitute user or model input into that runner. The [report](evaluation/s
 also tracks false alarms across the 104 reference queries. These are development
 checks. SQL alone does not tell the verifier whether the user intended completed
 orders only or historical rather than current prices.
+
+## Phase 8 · Business definitions and conversations
+
+Run `uv sync --locked` in backend. The API loads [business.yaml](backend/business.yaml)
+on startup. Restart after editing it. GET /business lists the metric definitions,
+aliases and supported shipping cities. Gross revenue uses completed order totals
+after coupons and before refunds. Net revenue subtracts refunds at order grain.
+Merchandise value uses historical item prices. AOV averages completed orders.
+Aliases, status requirements and prompt definitions are configurable. New
+calculation types also require a verifier implementation in business.py.
+
+With FastAPI running, try a conversation in PowerShell. Preview mode needs
+neither PostgreSQL nor a model key and updates memory just like a regular turn.
+
+```powershell
+$api = "http://127.0.0.1:8000/agent"
+$options = @{ Method = "Post"; ContentType = "application/json" }
+$turn = @{ question = "Show revenue in January 2025"; preview_only = $true }
+$reply = Invoke-RestMethod @options -Uri "$api/chat" -Body ($turn | ConvertTo-Json)
+$reply.context
+$turn.conversation_id = $reply.conversation_id
+foreach ($question in "Net", "Now February", "Only Bangalore", "Compare with last year") {
+    $turn.question = $question
+    $reply = Invoke-RestMethod @options -Uri "$api/chat" -Body ($turn | ConvertTo-Json)
+    $reply.context
+}
+Invoke-RestMethod @options -Uri "$api/forget" -Body (@{conversation_id=$turn.conversation_id} | ConvertTo-Json)
+```
+
+Without preview_only, POST /agent/chat uses the configured provider for resolved
+requests and validates query proposals against PostgreSQL without running them.
+Review the resolved text, action, proposal and findings. For execution send
+`proposal.sql` as sql and `context.resolved` as question to POST /sql/execute.
+Both SQL endpoints use the optional question for intent checks. Omitting it
+keeps Phase 7 behavior. A review response holds execution. A model refusal
+does not replace the previous context.
+
+Send a single change per follow-up, for example "Only Pune", "All cities",
+"Group by month", "All time" or "Remove comparison". Use new_topic=true to
+ignore prior context. Resolution uses English patterns, so check context.resolved
+before acting on complex changes. The checks recognize common SQL forms and
+do not establish whether every date, location or grouping matches the request.
+
+Keep conversation IDs private. They grant access to the latest resolved
+question and context, held in one API process for 30 minutes of inactivity
+with a maximum of 256 conversations. Restarting clears memory. No query
+results or generated SQL are retained by this store. Use one worker locally.
+
+With VERITY_STORE=local and the fixture running, execute
+`uv run python measure_semantic.py --business` from backend to regenerate
+[business results](evaluation/business_results.json). Without the flag the
+runner retains the Phase 7 SQL-only comparison.

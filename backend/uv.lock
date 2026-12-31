@@ -1656,6 +1656,7 @@ dependencies = [
     { name = "pglast" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic-settings" },
+    { name = "pyyaml" },
     { name = "sqlalchemy" },
     { name = "sqlglot" },
     { name = "tiktoken" },
@@ -1665,7 +1666,6 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
-    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -1678,6 +1678,7 @@ requires-dist = [
     { name = "pglast", specifier = ">=8.9" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3" },
     { name = "pydantic-settings" },
+    { name = "pyyaml" },
     { name = "sqlalchemy", specifier = ">=2" },
     { name = "sqlglot", specifier = ">=30.41.0" },
     { name = "tiktoken", specifier = ">=0.14.0" },
@@ -1685,7 +1686,4 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "pytest" },
-    { name = "pyyaml" },
-]
+dev = [{ name = "pytest" }]

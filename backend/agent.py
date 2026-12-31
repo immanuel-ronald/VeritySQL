@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from catalog import Catalog
 from guard import PROJECTIONS
 from retrieval import retrieve
+from business import BOOK, PROMPT, metrics
 
 
 class ModelSettings(BaseSettings):
@@ -59,11 +60,8 @@ query. Qualify base tables with analytics. Use only listed columns and complete 
 Avoid multiplying amounts across joins. For materially ambiguous questions ask one specific
 clarification in message. Decline writes, administration, secrets and unsupported data requests.
 Use action clarify or decline with null sql and empty plan, tables and assumptions in those cases.
-Store rules: amounts are INR. Use placed for order periods. H1 is Jan-Jun, H2 Jul-Dec.
-Completed order value uses orders.total after discounts. Net revenue subtracts all refunds
-on completed orders by placement date, including later refunds. Failed payments do not count.
-Revenue without a definition is ambiguous. Use shipping address for customer location.
-Use historical item unit prices for merchandise. Break ranking ties by ascending ID or name."""
+Store rules:
+""" + PROMPT
 
 
 def context(catalog: Catalog):
@@ -123,7 +121,10 @@ class Provider:
 def propose(question: Question, catalog: Catalog, provider: Provider, mode="hybrid") -> Proposal:
     if not catalog.tables:
         raise ModelError(503, "No readable tables")
-    catalog, _ = retrieve(question.question, catalog, mode)
+    subset, _ = retrieve(question.question, catalog, mode)
+    required = {t for key in metrics(question.question) for t in BOOK.metrics[key].tables}
+    if required <= subset.tables.keys():
+        catalog = subset
     result = provider.generate([
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": json.dumps({"schema": context(catalog), **question.model_dump()})},

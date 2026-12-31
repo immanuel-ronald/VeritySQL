@@ -1,0 +1,38 @@
+rules:
+  - Amounts are INR. Use orders.placed for order periods. H1 is Jan-Jun and H2 is Jul-Dec.
+  - For customer location use the shipping address. Break ranking ties by ascending ID or name.
+  - Failed payments do not count. Use historical item unit prices for merchandise.
+  - Ask which definition is intended for revenue or sales without a qualifier.
+cities:
+  Chennai: []
+  Bengaluru: [Bangalore]
+  Mumbai: [Bombay]
+  Pune: []
+  Delhi: []
+  Hyderabad: []
+  Mysuru: [Mysore]
+  Coimbatore: []
+metrics:
+  average_order_value:
+    aliases: [average completed order value, average order value, aov]
+    definition: Average orders.total after discounts for completed orders.
+    calculation: average
+    tables: [orders]
+    status: completed
+  completed_value:
+    aliases: [completed order value, completed order revenue, value of completed orders, completed revenue, gross revenue, gross sales]
+    definition: Sum orders.total after discounts and before refunds for completed orders.
+    calculation: total
+    tables: [orders]
+    status: completed
+  net_revenue:
+    aliases: [net revenue, net sales, revenue after refunds]
+    definition: Sum completed order totals minus all linked refunds, including later ones. Aggregate refunds by payments.order_id before a left join and coalesce missing refunds to zero.
+    calculation: net
+    tables: [orders, payments, refunds]
+    status: completed
+  merchandise:
+    aliases: [merchandise value, merchandise subtotal, merchandise sales, historical merchandise value]
+    definition: Sum order_items.quantity times order_items.unit_price before coupons. Filter to completed orders only when requested.
+    calculation: merchandise
+    tables: [order_items]

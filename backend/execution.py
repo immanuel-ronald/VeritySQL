@@ -6,6 +6,7 @@ from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 from guard import Rejected, require, validate
 from semantic import check_rows, verify
+from business import check_metric
 
 MAX_COST = 250_000
 MAX_ROWS = 200
@@ -24,7 +25,7 @@ def scalar(value):
     return str(value)
 
 
-def run(engine, catalog, sql, *, execute=False):
+def run(engine, catalog, sql, *, execute=False, question=None):
     canonical, tables = validate(sql, catalog)
     try:
         with engine.connect() as db, db.begin():
@@ -51,6 +52,12 @@ def run(engine, catalog, sql, *, execute=False):
                 require(step.get("Schema", "analytics") == "analytics", "Unexpected relation")
                 pending.extend(step.get("Plans", []))
             semantic = verify(canonical, catalog)
+            if question:
+                keys, issues = check_metric(canonical, question, catalog)
+                semantic["metrics"] = keys
+                semantic["findings"].extend(issues)
+                if issues:
+                    semantic["status"] = "review"
             report = dict(sql=canonical, tables=tables, estimated_cost=cost, executed=False,
                           semantic=semantic)
             if semantic["findings"]:

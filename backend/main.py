@@ -2,6 +2,8 @@ import os
 from typing import Literal
 from agent import context
 from retrieval import retrieve
+from business import BOOK
+from conversation import Memory, Turn, resolve
 import httpx
 from agent import ModelError, ModelSettings, Proposal, Provider, Question, propose
 from pathlib import Path
@@ -42,16 +44,18 @@ engine = create_engine(
 )
 app = FastAPI(title="VeritySQL")
 model_settings = ModelSettings()
+memory = Memory()
 
 
 class SQLRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     sql: str = Field(min_length=1, max_length=MAX_SQL)
+    question: str | None = Field(default=None, min_length=1, max_length=2000)
 
 
-def guarded(sql: str, execute: bool):
+def guarded(sql: str, execute: bool, question=None):
     try:
-        return run(engine, read_catalog(), sql, execute=execute)
+        return run(engine, read_catalog(), sql, execute=execute, question=question)
     except Rejected as exc:
         raise HTTPException(422, str(exc)) from exc
     except Unavailable as exc:
@@ -60,12 +64,12 @@ def guarded(sql: str, execute: bool):
 
 @app.post("/sql/validate")
 def check_sql(request: SQLRequest):
-    return guarded(request.sql, False)
+    return guarded(request.sql, False, request.question)
 
 
 @app.post("/sql/execute")
 def execute_sql(request: SQLRequest):
-    return guarded(request.sql, True)
+    return guarded(request.sql, True, request.question)
 
 
 @app.post("/agent/propose", summary="Draft unverified SQL without executing it")
@@ -83,6 +87,43 @@ def read_catalog() -> Catalog:
         return discover(engine)
     except SQLAlchemyError as exc:
         raise HTTPException(503, "Schema discovery unavailable") from exc
+
+
+@app.get("/business")
+def business():
+    return BOOK
+
+
+class Forget(BaseModel):
+    conversation_id: str = Field(min_length=20, max_length=80)
+
+
+@app.post("/agent/forget")
+def forget(request: Forget):
+    memory.forget(request.conversation_id)
+    return {"cleared": True}
+
+
+@app.post("/agent/chat")
+def chat(turn: Turn):
+    prior = memory.read(turn.conversation_id)
+    state, changed = resolve(turn.question, None if turn.new_topic else prior)
+    proposal = review = None
+    action = "clarify" if state.clarification else "resolved"
+    if not state.clarification and not turn.preview_only:
+        proposal = draft(Question(question=state.resolved))
+        action = proposal.action
+        if action == "query":
+            review = guarded(proposal.sql, False, state.resolved)
+            if review["semantic"]["findings"]:
+                action = "review"
+        elif action == "clarify":
+            state.clarification = proposal.message
+    token = turn.conversation_id
+    if action != "decline":
+        token = memory.commit(token, prior, state)
+    return dict(conversation_id=token, action=action, context=state, changed=changed,
+                proposal=proposal, validation=review)
 
 
 @app.post("/schema/retrieve")
