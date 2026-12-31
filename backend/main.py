@@ -1,4 +1,7 @@
 import os
+from typing import Literal
+from agent import context
+from retrieval import retrieve
 import httpx
 from agent import ModelError, ModelSettings, Proposal, Provider, Question, propose
 from pathlib import Path
@@ -66,11 +69,11 @@ def execute_sql(request: SQLRequest):
 
 
 @app.post("/agent/propose", summary="Draft unverified SQL without executing it")
-def draft(question: Question) -> Proposal:
+def draft(question: Question, mode: Literal["hybrid", "full"] = "hybrid") -> Proposal:
     try:
         with httpx.Client(timeout=60, trust_env=False) as client:
             provider = Provider(model_settings, client)
-            return propose(question, read_catalog(), provider)
+            return propose(question, read_catalog(), provider, mode)
     except ModelError as exc:
         raise HTTPException(exc.status, str(exc)) from exc
 
@@ -80,6 +83,13 @@ def read_catalog() -> Catalog:
         return discover(engine)
     except SQLAlchemyError as exc:
         raise HTTPException(503, "Schema discovery unavailable") from exc
+
+
+@app.post("/schema/retrieve")
+def preview(question: Question, mode: Literal["hybrid", "full", "lexical", "ranked"] = "hybrid",
+            k: int = Query(5, ge=1, le=12)):
+    subset, trace = retrieve(question.question, read_catalog(), mode, k)
+    return {"schema": context(subset), "retrieval": trace}
 
 
 @app.get("/schema")

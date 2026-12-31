@@ -194,3 +194,37 @@ Draft generation remains separate. A passing check cannot prove business correct
   trusted SQL cases through the guarded executor and compare saved results.
   The development API has no user authentication or tenant isolation. Keep it
   on loopback with the synthetic database.
+
+## Phase 6 · Hybrid schema retrieval
+
+In backend, run `uv sync --locked` and `uv run python setup_retrieval.py` once.
+This downloads pinned minishlab/potion-base-8M files and the o200k_base tokenizer
+into the ignored .tools directory. Start the store and API as in Phase 3.
+The preview requires no LLM key.
+
+```powershell
+$body = @{question="Show net revenue after refunds for completed orders"} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/schema/retrieve -ContentType application/json -Body $body | ConvertTo-Json -Depth 12
+```
+
+POST /agent/propose defaults to hybrid. Append ?mode=full for the baseline.
+POST /schema/retrieve also accepts mode=lexical or mode=ranked and k=1..12.
+The preview shows the schema sent to the model and a separate retrieval trace.
+The default five seed tables are ranked by rare word matches, table identifiers
+and cosine similarity. A process-local cache holds embeddings keyed by visible
+schema text. Graph expansion adds intermediate tables, tied shortest routes,
+one-to-one children and the order header for item facts. Tables with more
+than 16 columns can be narrowed to matched fields and required join keys.
+The model sees no row samples or database comments. SQL validation stays independent.
+Small schemas, missing weights and weak matches can return full context.
+
+With the store running and VERITY_STORE=local, run
+`uv run python measure_retrieval.py` in backend to regenerate
+[retrieval results](evaluation/retrieval.json). Lexical uses words alone,
+ranked adds embeddings, and hybrid adds graph and store rules. The report
+compares retrieved names against every physical table used by reference SQL,
+including potentially redundant joins. Token counts cover the serialized
+schema alone. These are development results on the same 26 question templates
+used to refine retrieval. They do not measure generated SQL correctness.
+For a separate live action benchmark, pass --mode hybrid to benchmark.py
+with a fresh output path. Its default remains full.

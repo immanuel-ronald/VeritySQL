@@ -1,0 +1,244 @@
+{
+  "full": {
+    "questions": 104,
+    "complete": 104,
+    "table_recall": 1.0,
+    "mean_schema_tokens": 1237.0,
+    "fallbacks": 0,
+    "missing": {}
+  },
+  "lexical": {
+    "questions": 104,
+    "complete": 72,
+    "table_recall": 0.8684,
+    "mean_schema_tokens": 408.1,
+    "fallbacks": 0,
+    "missing": {
+      "q2-1": [
+        "addresses"
+      ],
+      "q2-2": [
+        "addresses"
+      ],
+      "q2-3": [
+        "addresses"
+      ],
+      "q2-4": [
+        "addresses"
+      ],
+      "q3-1": [
+        "addresses"
+      ],
+      "q3-2": [
+        "addresses"
+      ],
+      "q3-3": [
+        "addresses"
+      ],
+      "q3-4": [
+        "addresses"
+      ],
+      "q4-1": [
+        "addresses",
+        "products"
+      ],
+      "q4-2": [
+        "addresses",
+        "products"
+      ],
+      "q4-3": [
+        "addresses",
+        "products"
+      ],
+      "q4-4": [
+        "addresses",
+        "products"
+      ],
+      "q5-1": [
+        "addresses"
+      ],
+      "q5-2": [
+        "addresses"
+      ],
+      "q5-3": [
+        "addresses"
+      ],
+      "q5-4": [
+        "addresses"
+      ],
+      "q9-1": [
+        "inventory"
+      ],
+      "q9-2": [
+        "inventory"
+      ],
+      "q9-3": [
+        "inventory"
+      ],
+      "q9-4": [
+        "inventory"
+      ],
+      "q10-1": [
+        "inventory",
+        "products"
+      ],
+      "q10-2": [
+        "inventory",
+        "products"
+      ],
+      "q10-3": [
+        "inventory",
+        "products"
+      ],
+      "q10-4": [
+        "inventory",
+        "products"
+      ],
+      "q11-1": [
+        "inventory"
+      ],
+      "q11-2": [
+        "inventory"
+      ],
+      "q11-3": [
+        "inventory"
+      ],
+      "q11-4": [
+        "inventory"
+      ],
+      "q12-1": [
+        "orders"
+      ],
+      "q12-2": [
+        "orders"
+      ],
+      "q12-3": [
+        "orders"
+      ],
+      "q12-4": [
+        "orders"
+      ]
+    }
+  },
+  "ranked": {
+    "questions": 104,
+    "complete": 72,
+    "table_recall": 0.8684,
+    "mean_schema_tokens": 402.0,
+    "fallbacks": 0,
+    "missing": {
+      "q2-1": [
+        "addresses"
+      ],
+      "q2-2": [
+        "addresses"
+      ],
+      "q2-3": [
+        "addresses"
+      ],
+      "q2-4": [
+        "addresses"
+      ],
+      "q3-1": [
+        "addresses"
+      ],
+      "q3-2": [
+        "addresses"
+      ],
+      "q3-3": [
+        "addresses"
+      ],
+      "q3-4": [
+        "addresses"
+      ],
+      "q4-1": [
+        "addresses",
+        "products"
+      ],
+      "q4-2": [
+        "addresses",
+        "products"
+      ],
+      "q4-3": [
+        "addresses",
+        "products"
+      ],
+      "q4-4": [
+        "addresses",
+        "products"
+      ],
+      "q5-1": [
+        "addresses"
+      ],
+      "q5-2": [
+        "addresses"
+      ],
+      "q5-3": [
+        "addresses"
+      ],
+      "q5-4": [
+        "addresses"
+      ],
+      "q9-1": [
+        "inventory"
+      ],
+      "q9-2": [
+        "inventory"
+      ],
+      "q9-3": [
+        "inventory"
+      ],
+      "q9-4": [
+        "inventory"
+      ],
+      "q10-1": [
+        "inventory",
+        "products"
+      ],
+      "q10-2": [
+        "inventory",
+        "products"
+      ],
+      "q10-3": [
+        "inventory",
+        "products"
+      ],
+      "q10-4": [
+        "inventory",
+        "products"
+      ],
+      "q11-1": [
+        "inventory"
+      ],
+      "q11-2": [
+        "inventory"
+      ],
+      "q11-3": [
+        "inventory"
+      ],
+      "q11-4": [
+        "inventory"
+      ],
+      "q12-1": [
+        "orders"
+      ],
+      "q12-2": [
+        "orders"
+      ],
+      "q12-3": [
+        "orders"
+      ],
+      "q12-4": [
+        "orders"
+      ]
+    }
+  },
+  "hybrid": {
+    "questions": 104,
+    "complete": 104,
+    "table_recall": 1.0,
+    "mean_schema_tokens": 560.4,
+    "fallbacks": 0,
+    "missing": {}
+  }
+}

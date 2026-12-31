@@ -12,6 +12,9 @@ dependencies = [
     "networkx>=3.4,<4",
     "sqlglot>=30.41.0",
     "pglast>=8.9",
+    "model2vec>=0.6",
+    "tiktoken>=0.14.0",
+    "numpy>=2.4.6",
 ]
 
 [dependency-groups]

@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from catalog import Catalog
 from guard import PROJECTIONS
+from retrieval import retrieve
 
 
 class ModelSettings(BaseSettings):
@@ -119,9 +120,10 @@ class Provider:
             raise ModelError(502, "Provider request failed or returned invalid output") from None
 
 
-def propose(question: Question, catalog: Catalog, provider: Provider) -> Proposal:
+def propose(question: Question, catalog: Catalog, provider: Provider, mode="hybrid") -> Proposal:
     if not catalog.tables:
         raise ModelError(503, "No readable tables")
+    catalog, _ = retrieve(question.question, catalog, mode)
     result = provider.generate([
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": json.dumps({"schema": context(catalog), **question.model_dump()})},
