@@ -42,6 +42,7 @@ def test_replay():
     for case in json.loads((directory / "cases.json").read_text()):
         if case["action"] == "query":
             report = execution.run(main.engine, schema, case["sql"], execute=True)
+            assert report["executed"], (case["id"], report["semantic"])
             actual[case["id"]] = report["rows"]
     assert actual == expected
 

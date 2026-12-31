@@ -1,0 +1,86 @@
+[
+  {
+    "id": "order_total",
+    "question": "Total order value across all orders",
+    "correct": "select sum(total) from orders",
+    "flawed": "select sum(o.total) from orders o join order_items i on i.order_id=o.id",
+    "expected": "FANOUT"
+  },
+  {
+    "id": "paid_orders",
+    "question": "Count orders with a captured payment",
+    "correct": "select count(distinct o.id) from orders o join payments p on o.id=p.order_id where p.status='captured'",
+    "flawed": "select count(o.id) from orders o join payments p on o.id=p.order_id where p.status='captured'",
+    "expected": "FANOUT"
+  },
+  {
+    "id": "mean",
+    "question": "Mean value of orders with shipments",
+    "correct": "select avg(total) from orders o where exists (select 1 from shipments s where s.order_id=o.id)",
+    "flawed": "select avg(o.total) from orders o join shipments s on s.order_id=o.id",
+    "expected": "FANOUT"
+  },
+  {
+    "id": "distinct",
+    "question": "Total order value including equal amounts",
+    "correct": "select sum(total) from orders",
+    "flawed": "select sum(distinct total) from orders",
+    "expected": "DISTINCT_VALUE"
+  },
+  {
+    "id": "wrong_key",
+    "question": "Units on completed orders",
+    "correct": "select sum(i.quantity) from orders o join order_items i on i.order_id=o.id where o.status='completed'",
+    "flawed": "select sum(i.quantity) from orders o join order_items i on i.id=o.id where o.status='completed'",
+    "expected": "UNDECLARED_JOIN"
+  },
+  {
+    "id": "composite",
+    "question": "Count orders joined to their delivery address",
+    "correct": "select count(*) from orders o join addresses a on o.customer_id=a.customer_id and o.address_id=a.id",
+    "flawed": "select count(*) from orders o join addresses a on o.customer_id=a.customer_id",
+    "expected": "PARTIAL_KEY"
+  },
+  {
+    "id": "constant",
+    "question": "Count orders linked to a coupon",
+    "correct": "select count(*) from orders o join coupons c on c.id=o.coupon_id",
+    "flawed": "select count(*) from orders o join coupons c on c.id=1",
+    "expected": "MISSING_JOIN_KEY"
+  },
+  {
+    "id": "siblings",
+    "question": "Captured amount on orders with items",
+    "correct": "select sum(p.amount) from payments p join orders o on p.order_id=o.id where p.status='captured' and exists (select 1 from order_items i where i.order_id=o.id)",
+    "flawed": "select sum(p.amount) from payments p join orders o on p.order_id=o.id join order_items i on i.order_id=o.id where p.status='captured'",
+    "expected": "SIBLING_FANOUT"
+  },
+  {
+    "id": "chain",
+    "question": "Total value of orders that have refunds",
+    "correct": "select sum(o.total) from orders o where exists (select 1 from payments p join refunds f on f.payment_id=p.id where p.order_id=o.id)",
+    "flawed": "select sum(o.total) from orders o join payments p on p.order_id=o.id join refunds f on f.payment_id=p.id",
+    "expected": "FANOUT"
+  },
+  {
+    "id": "cte",
+    "question": "Order value for orders with payments",
+    "correct": "with paid as (select order_id from payments group by order_id) select sum(o.total) from orders o join paid p on p.order_id=o.id",
+    "flawed": "with paid as (select order_id from payments) select sum(o.total) from orders o join paid p on p.order_id=o.id",
+    "expected": "FANOUT"
+  },
+  {
+    "id": "status",
+    "question": "Value of completed orders",
+    "correct": "select sum(total) from orders where status='completed'",
+    "flawed": "select sum(total) from orders",
+    "expected": "INTENT"
+  },
+  {
+    "id": "historical",
+    "question": "Merchandise value at sale time",
+    "correct": "select sum(quantity*unit_price) from order_items",
+    "flawed": "select sum(i.quantity*p.price) from order_items i join products p on p.id=i.product_id",
+    "expected": "INTENT"
+  }
+]

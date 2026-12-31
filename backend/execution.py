@@ -5,6 +5,7 @@ from decimal import Decimal
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 
 from guard import Rejected, require, validate
+from semantic import check_rows, verify
 
 MAX_COST = 250_000
 MAX_ROWS = 200
@@ -49,12 +50,17 @@ def run(engine, catalog, sql, *, execute=False):
                 step = pending.pop()
                 require(step.get("Schema", "analytics") == "analytics", "Unexpected relation")
                 pending.extend(step.get("Plans", []))
-            report = dict(sql=canonical, tables=tables, estimated_cost=cost, executed=execute)
+            semantic = verify(canonical, catalog)
+            report = dict(sql=canonical, tables=tables, estimated_cost=cost, executed=False,
+                          semantic=semantic)
+            if semantic["findings"]:
+                return report
             if execute:
                 result = raw(f"SELECT * FROM ({statement}) AS verified_result LIMIT {MAX_ROWS + 1}")
                 rows = result.fetchall()
-                report.update(columns=list(result.keys()), truncated=len(rows) > MAX_ROWS,
+                report.update(executed=True, columns=list(result.keys()), truncated=len(rows) > MAX_ROWS,
                               rows=[[scalar(v) for v in row] for row in rows[:MAX_ROWS]])
+                report["result_notes"] = check_rows(report)
                 require(len(json.dumps(report, default=str)) <= MAX_BYTES, "Result too large")
             return report
     except DBAPIError as exc:

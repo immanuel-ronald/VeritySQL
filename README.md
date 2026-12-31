@@ -228,3 +228,39 @@ schema alone. These are development results on the same 26 question templates
 used to refine retrieval. They do not measure generated SQL correctness.
 For a separate live action benchmark, pass --mode hybrid to benchmark.py
 with a fresh output path. Its default remains full.
+
+## Phase 7 · Semantic verification
+
+Both Phase 5 endpoints now include a semantic report after the SQL guard and
+PostgreSQL planning checks. Check `executed` before reading rows. A review
+response is HTTP 200 with `executed: false`, no rows, and findings explaining
+the risk and suggesting a correction. A guard rejection still returns HTTP 422.
+The proposal endpoint remains draft-only.
+
+```powershell
+$sql = "SELECT SUM(o.total) FROM orders o JOIN order_items i ON i.order_id = o.id"
+$body = @{sql=$sql} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/sql/validate -ContentType application/json -Body $body | ConvertTo-Json -Depth 10
+```
+
+This example repeats each order amount for every item. To total all orders,
+use SELECT SUM(total) FROM orders. To restrict orders by matching items,
+consider EXISTS. SUM(DISTINCT total) can discard different orders of equal value.
+
+The verifier uses SQLGlot scopes and directed uniqueness relationships. It
+checks explicit join keys, parent metrics repeated by child rows, independent
+child branches, and common grouped subqueries. A unique subset of a composite
+foreign key is accepted when it identifies the parent. Review is conservative.
+Intentional weighting, non-key joins and counting joined rows can trigger it.
+Complex derived expressions, correlated filters and nested projections can
+hide issues. The status no_issue_detected is not a guarantee of correctness.
+Executed results include advisory notes for empty, all-null or truncated output.
+
+Run `uv run python measure_semantic.py` in backend with VERITY_STORE=local
+and the fixture running. The offline runner executes only the versioned
+[paired controls](evaluation/semantic_cases.json) under the reader role, including
+intentionally wrong queries, to confirm each pair produces different results.
+Never substitute user or model input into that runner. The [report](evaluation/semantic_results.json)
+also tracks false alarms across the 104 reference queries. These are development
+checks. SQL alone does not tell the verifier whether the user intended completed
+orders only or historical rather than current prices.

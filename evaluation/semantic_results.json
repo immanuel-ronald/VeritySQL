@@ -1,0 +1,134 @@
+{
+  "pairs": 12,
+  "detected": 10,
+  "missed": [
+    "status",
+    "historical"
+  ],
+  "detection_rate": 0.8333333333333334,
+  "false_positives": 0,
+  "false_positive_rate": 0.0,
+  "reference_count": 104,
+  "reference_flags": [],
+  "details": [
+    {
+      "id": "order_total",
+      "expected": "FANOUT",
+      "correct": [],
+      "correct_value": "707247326.95",
+      "flawed": [
+        "FANOUT"
+      ],
+      "flawed_value": "2594622677.29"
+    },
+    {
+      "id": "paid_orders",
+      "expected": "FANOUT",
+      "correct": [],
+      "correct_value": "42624",
+      "flawed": [
+        "FANOUT"
+      ],
+      "flawed_value": "48695"
+    },
+    {
+      "id": "mean",
+      "expected": "FANOUT",
+      "correct": [],
+      "correct_value": "14156.346111580330",
+      "flawed": [
+        "FANOUT"
+      ],
+      "flawed_value": "14148.983420569427"
+    },
+    {
+      "id": "distinct",
+      "expected": "DISTINCT_VALUE",
+      "correct": [],
+      "correct_value": "707247326.95",
+      "flawed": [
+        "DISTINCT_VALUE"
+      ],
+      "flawed_value": "699340771.08"
+    },
+    {
+      "id": "wrong_key",
+      "expected": "UNDECLARED_JOIN",
+      "correct": [],
+      "correct_value": "241107",
+      "flawed": [
+        "UNDECLARED_JOIN"
+      ],
+      "flawed_value": "80214"
+    },
+    {
+      "id": "composite",
+      "expected": "PARTIAL_KEY",
+      "correct": [],
+      "correct_value": "50000",
+      "flawed": [
+        "PARTIAL_KEY",
+        "FANOUT"
+      ],
+      "flawed_value": "68143"
+    },
+    {
+      "id": "constant",
+      "expected": "MISSING_JOIN_KEY",
+      "correct": [],
+      "correct_value": "15021",
+      "flawed": [
+        "MISSING_JOIN_KEY",
+        "FANOUT"
+      ],
+      "flawed_value": "50000"
+    },
+    {
+      "id": "siblings",
+      "expected": "SIBLING_FANOUT",
+      "correct": [],
+      "correct_value": "603400096.66",
+      "flawed": [
+        "FANOUT",
+        "SIBLING_FANOUT"
+      ],
+      "flawed_value": "2215853499.67"
+    },
+    {
+      "id": "chain",
+      "expected": "FANOUT",
+      "correct": [],
+      "correct_value": "58039414.52",
+      "flawed": [
+        "FANOUT"
+      ],
+      "flawed_value": "116627898.04"
+    },
+    {
+      "id": "cte",
+      "expected": "FANOUT",
+      "correct": [],
+      "correct_value": "612719334.54",
+      "flawed": [
+        "FANOUT"
+      ],
+      "flawed_value": "754767679.93"
+    },
+    {
+      "id": "status",
+      "expected": "INTENT",
+      "correct": [],
+      "correct_value": "567410933.62",
+      "flawed": [],
+      "flawed_value": "707247326.95"
+    },
+    {
+      "id": "historical",
+      "expected": "INTENT",
+      "correct": [],
+      "correct_value": "740368658.40",
+      "flawed": [],
+      "flawed_value": "736742105.00"
+    }
+  ]
+}
