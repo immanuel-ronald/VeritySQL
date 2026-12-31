@@ -161,3 +161,36 @@ $env:VERITY_STORE = "local"
 Scores measure only whether the selected action matches the case label.
 Generated SQL is recorded for later validation. Phase 2 evaluate.py remains
 restricted to trusted reference SQL.
+
+## Phase 5 · Validate and run a draft
+
+Run `uv sync --locked` in backend for SQLGlot and pglast, then start the local
+store and API as in Phase 3. No model key is needed to test the SQL endpoints.
+
+```powershell
+$body = @{sql="SELECT status, count(*) FROM orders GROUP BY status ORDER BY status"} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/sql/validate -ContentType application/json -Body $body
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/sql/execute -ContentType application/json -Body $body
+```
+
+For agent output, submit only the sql field for action query. Validation parses
+the statement, checks a restricted PostgreSQL SELECT grammar and resolves physical
+tables against the reader catalog. Plain EXPLAIN checks identifiers and estimates
+cost. Execution always repeats validation in its own read-only transaction.
+Draft generation remains separate. A passing check cannot prove business correctness.
+
+- The local policy permits one SELECT with optional nonrecursive CTEs, explicit
+  joins, common analytics functions and supported scalar casts. Unsupported syntax
+  can be rejected even when it is valid PostgreSQL.
+- The reader can access analytics base tables. For this fixture, the API projects
+  customers to id and joined, and reviews to id, item_id and rating. Schema
+  discovery still lists column metadata. Direct database access is outside
+  these API restrictions. Review grants and sensitive fields before adding tables.
+- Limits are 12,000 input characters, 20 relation references, 250,000 planner
+  cost units, a 5-second per-statement timeout and 1-second lock timeout.
+  Up to 200 rows are returned with a truncation flag. Reports over 512,000
+  serialized bytes are rejected after fetching. Decimal amounts are strings.
+- Run pytest with VERITY_STORE=local and the fixture started to replay all 104
+  trusted SQL cases through the guarded executor and compare saved results.
+  The development API has no user authentication or tenant isolation. Keep it
+  on loopback with the synthetic database.

@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from catalog import Catalog
+from guard import PROJECTIONS
 
 
 class ModelSettings(BaseSettings):
@@ -67,7 +68,8 @@ Use historical item unit prices for merchandise. Break ranking ties by ascending
 def context(catalog: Catalog):
     return {
         "tables": {name: {"pk": t.primary_key,
-                          "columns": {c.name: c.type + ("?" if c.nullable else "") for c in t.columns}}
+                          "columns": {c.name: c.type + ("?" if c.nullable else "") for c in t.columns
+                                      if name not in PROJECTIONS or c.name in PROJECTIONS[name]}}
                    for name, t in catalog.tables.items()},
         "foreign_keys": [fk.model_dump(exclude={"constraint"}) for fk in catalog.relationships],
     }

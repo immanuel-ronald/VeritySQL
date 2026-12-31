@@ -5,7 +5,9 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from catalog import Catalog, discover, routes
-from pydantic import SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from execution import run, Unavailable
+from guard import MAX_SQL, Rejected
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
@@ -37,6 +39,30 @@ engine = create_engine(
 )
 app = FastAPI(title="VeritySQL")
 model_settings = ModelSettings()
+
+
+class SQLRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    sql: str = Field(min_length=1, max_length=MAX_SQL)
+
+
+def guarded(sql: str, execute: bool):
+    try:
+        return run(engine, read_catalog(), sql, execute=execute)
+    except Rejected as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except Unavailable as exc:
+        raise HTTPException(503, "Restricted database unavailable") from exc
+
+
+@app.post("/sql/validate")
+def check_sql(request: SQLRequest):
+    return guarded(request.sql, False)
+
+
+@app.post("/sql/execute")
+def execute_sql(request: SQLRequest):
+    return guarded(request.sql, True)
 
 
 @app.post("/agent/propose", summary="Draft unverified SQL without executing it")
