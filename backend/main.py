@@ -1,6 +1,10 @@
+import os
+import httpx
+from agent import ModelError, ModelSettings, Proposal, Provider, Question, propose
 from pathlib import Path
 
-from fastapi import FastAPI, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from catalog import Catalog, discover, routes
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, create_engine, text
@@ -13,7 +17,16 @@ class Settings(BaseSettings):
     reader_password: SecretStr | None = None
 
 
-settings = Settings()
+root = Path(__file__).resolve().parents[1]
+if os.getenv("VERITY_STORE") == "local":
+    # Explicit fixture selection must not mix in Compose credentials.
+    from dotenv import dotenv_values
+
+    local = dotenv_values(root / ".tools/store/.env")
+    settings = Settings(_env_file=None, pg_port=int(local["PG_PORT"]),
+                        reader_password=local["READER_PASSWORD"])
+else:
+    settings = Settings()
 engine = create_engine(
     URL.create("postgresql+psycopg", username="verity_reader",
                password=settings.reader_password.get_secret_value() if settings.reader_password else None,
@@ -23,6 +36,39 @@ engine = create_engine(
     pool_timeout=3,
 )
 app = FastAPI(title="VeritySQL")
+model_settings = ModelSettings()
+
+
+@app.post("/agent/propose", summary="Draft unverified SQL without executing it")
+def draft(question: Question) -> Proposal:
+    try:
+        with httpx.Client(timeout=60, trust_env=False) as client:
+            provider = Provider(model_settings, client)
+            return propose(question, read_catalog(), provider)
+    except ModelError as exc:
+        raise HTTPException(exc.status, str(exc)) from exc
+
+
+def read_catalog() -> Catalog:
+    try:
+        return discover(engine)
+    except SQLAlchemyError as exc:
+        raise HTTPException(503, "Schema discovery unavailable") from exc
+
+
+@app.get("/schema")
+def schema(catalog: Catalog = Depends(read_catalog)) -> Catalog:
+    return catalog
+
+
+@app.get("/schema/paths")
+def join_paths(source: str, target: str, limit: int = Query(5, ge=1, le=10),
+               catalog: Catalog = Depends(read_catalog)):
+    if source not in catalog.tables or target not in catalog.tables:
+        raise HTTPException(404, "Unknown table")
+    if source == target:
+        raise HTTPException(422, "Choose two different tables")
+    return routes(catalog, source, target, limit)
 
 
 @app.get("/health")

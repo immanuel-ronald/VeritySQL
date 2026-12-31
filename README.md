@@ -66,7 +66,7 @@ if PostgreSQL 17 is outside its default Windows directory. Init creates a
 loopback-only cluster on port 55489, generates credentials in the ignored
 `.tools/store/.env`, starts PostgreSQL and loads the store. Keep this directory
 private. The local fixture uses no vector extension. To point FastAPI at it,
-set PG_PORT and READER_PASSWORD in the API terminal from that file.
+ set VERITY_STORE to local as shown below.
 The vector check will remain false on this installation.
 
 Alternatively, with the Phase 1 Compose service running and an empty analytics
@@ -97,3 +97,67 @@ before using examples for training or retrieval to avoid leaking near-duplicates
 - The generator uses PostgreSQL's seeded random stream. Version or execution
   plan differences may change generated rows. Investigate differences before
   using `--snapshot`, which replaces the stored answers.
+
+## Phase 3 · Schema discovery
+
+Run from the root after installing the updated backend lockfile with uv sync --locked
+in backend. The local option uses the existing Phase 2 reader and needs no model key.
+
+```powershell
+Set-Location backend
+$env:VERITY_STORE = "local"
+.\.venv\Scripts\python store.py start
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m uvicorn main:app
+# After Ctrl+C
+.\.venv\Scripts\python store.py stop
+Remove-Item Env:VERITY_STORE
+```
+
+- [GET /schema](http://127.0.0.1:8000/schema) reads the analytics base tables
+  accessible to the configured reader on each call. It returns typed columns,
+  nullability, comments, primary keys, indexes and foreign keys. Partition children
+  and views are excluded. No sample data is read. Treat comments as untrusted text.
+- [GET /schema/paths](http://127.0.0.1:8000/schema/paths?source=orders&target=regions)
+  lists up to five simple routes by hop count (limit 1–10). Each pair in columns
+  is ordered source then target. Combine all pairs in a step with AND.
+  A reverse foreign key can multiply rows unless its child columns cover a unique
+  key. Cardinalities describe constraints, not observed counts. A nullable FK
+  can lose rows in an inner join. Choose routes by meaning: orders → addresses →
+  regions gives delivery location, while orders → employees → regions gives the
+  employee location. Self joins are excluded from route search.
+
+## Phase 4 · Generate SQL proposals
+
+Configure the root .env (ignored by Git). For OpenAI set OPENAI_API_KEY locally.
+The default model is gpt-5.4-mini. Requests send the question, store rules,
+table and column names, types and relationships to OpenAI. They omit row data,
+comments and reference answers. Keep questions free of secrets. Calls may incur charges.
+For local generation set VERITY_PROVIDER=ollama and VERITY_MODEL to an installed
+local model served at 127.0.0.1:11434. Neither adapter falls back to another provider.
+
+Start the local store and API as in Phase 3. Restart the API after changing settings.
+In another PowerShell terminal:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/agent/propose -ContentType application/json -Body '{"question":"How many completed orders shipped to Chennai?"}'
+```
+
+The response includes action (query, clarify or decline), message, tables, plan,
+assumptions and nullable sql. Treat every draft as untrusted. The endpoint checks
+response shape and declared table names only. It never runs generated SQL.
+Keep this development service on loopback.
+
+With the store running, use the following from the project root for a paid or
+local smoke run. The default selects one case per action. The full run makes
+120 requests. Output files must be new. Provider errors stop the run.
+
+```powershell
+$env:VERITY_STORE = "local"
+.\backend\.venv\Scripts\python backend/benchmark.py
+.\backend\.venv\Scripts\python backend/benchmark.py --limit 120 --output baseline-full.jsonl
+```
+
+Scores measure only whether the selected action matches the case label.
+Generated SQL is recorded for later validation. Phase 2 evaluate.py remains
+restricted to trusted reference SQL.
