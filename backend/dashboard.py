@@ -43,6 +43,13 @@ def evaluation():
     for name in ("reference", "live"):
         if (ROOT / f"evaluation/{name}.json").is_file():
             output[name] = load(name)
+    output["fresh"] = []
+    for size in ("3b", "1.5b"):
+        names = [f"fresh-{mode}-{size}" for mode in ("controls", "planned")]
+        if all((ROOT / f"evaluation/{name}.json").is_file() for name in names):
+            controls, planned = map(load, names)
+            if controls["fixture_hash"] == planned["fixture_hash"]:
+                output["fresh"].extend(controls["runs"] + planned["runs"])
     return output
 
 

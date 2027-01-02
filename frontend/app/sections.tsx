@@ -264,6 +264,7 @@ export function Lab() {
   const { data, wait } = useLoad<{
     reference?: Measurement;
     live?: Measurement;
+    fresh?: Measurement["runs"];
     retrieval: Record<
       string,
       {
@@ -283,9 +284,28 @@ export function Lab() {
         <h1>Evaluation lab</h1>
         <p>Saved development benchmarks · Synthetic store</p>
       </div>
+      {!!data.fresh?.length && (
+        <section className="card stack">
+          <h2>Phase 12 planning comparison</h2>
+          <p>Fresh store questions. Exact results require matching ordered values. Wrong results passed validation.</p>
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead><tr><th>Model</th><th>Mode</th><th>Exact results</th><th>Wrong results</th><th>Median</th></tr></thead>
+              <tbody>{data.fresh.map((r) => (
+                <tr key={r.model + "-" + r.mode}>
+                  <td>{r.model?.replace("Qwen2.5-Coder-", "").split("-")[0]}</td>
+                  <td>{r.mode}</td><td>{r.matched}/{r.sql_cases}</td>
+                  <td>{r.counts.mismatch || 0}</td><td>{(r.p50_ms / 1000).toFixed(2)} s</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {data.live?.paired && (
         <section className="card stack">
           <h2>Paired model comparison</h2>
+          <p>Phase 11 development set</p>
           <p>
             {data.live.runs[0].model} · {data.live.runs[0].sql_cases} SQL
             questions · {data.live.workers} concurrent requests

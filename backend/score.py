@@ -57,7 +57,7 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False, db=None
                 action, sql = "query", case["sql"]
             else:
                 proposal = propose(Question(question=case["question"]), catalog, provider, mode,
-                                   reviewer(db, catalog, case["question"]))
+                                   reviewer(db, catalog, case["question"], mode=="planned"))
                 action, sql = proposal.action, proposal.sql
                 if audit:
                     item["sql"] = sql
@@ -68,7 +68,7 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False, db=None
             elif action != "query":
                 item["outcome"] = "correct_action"
             else:
-                result = run(db, catalog, sql, question=case["question"], execute=True)
+                result = run(db, catalog, sql, question=case["question"], execute=True, planned=mode=="planned")
                 if not result["executed"]:
                     item["outcome"] = "held"
                     item["issues"] = [f["code"] for f in result["semantic"]["findings"]]
@@ -89,6 +89,7 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False, db=None
             if audit:
                 item["reason"] = str(exc)
         if provider:
+            item["route"] = getattr(provider, "route", mode)
             item["repairs"] = getattr(provider, "repairs", 0)
             item.update(getattr(provider, "usage", {}))
         item["ms"] = round(1000 * (perf_counter() - start), 2)

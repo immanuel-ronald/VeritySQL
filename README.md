@@ -484,3 +484,9 @@ With VERITY_STORE=local and the fixture running, execute
 `uv run python measure_semantic.py --business` from backend to regenerate
 [business results](evaluation/business_results.json). Without the flag the
 runner retains the Phase 7 SQL-only comparison.
+
+## Phase 12 intelligent planning
+
+Choose Adaptive SQL planner in the workspace or use mode=planned on the chat
+and proposal endpoints. Pass planned=true and the resolved question when
+validating or executing edited SQL. See [results and reproduction](evaluation/PHASE12.md).

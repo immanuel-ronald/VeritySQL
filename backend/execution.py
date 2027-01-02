@@ -25,7 +25,7 @@ def scalar(value):
     return str(value)
 
 
-def run(engine, catalog, sql, *, execute=False, question=None):
+def run(engine, catalog, sql, *, execute=False, question=None, planned=False):
     canonical, tables = validate(sql, catalog)
     try:
         with engine.connect() as db, db.begin():
@@ -54,6 +54,9 @@ def run(engine, catalog, sql, *, execute=False, question=None):
             semantic = verify(canonical, catalog)
             if question:
                 keys, issues = check_metric(canonical, question, catalog)
+                if planned:
+                    from planner import checks
+                    issues.extend(checks(canonical, question, catalog))
                 semantic["metrics"] = keys
                 semantic["findings"].extend(issues)
                 if issues:
@@ -81,12 +84,12 @@ def run(engine, catalog, sql, *, execute=False, question=None):
         raise Unavailable("Database unavailable") from None
 
 
-def reviewer(engine, catalog, question):
+def reviewer(engine, catalog, question, planned=False):
     """Return only guard feedback. Never expose database rows or driver errors."""
     def review(sql):
         try:
-            report = run(engine, catalog, sql, execute=False, question=question)
+            report = run(engine, catalog, sql, execute=False, question=question, planned=planned)
         except Rejected as exc:
             return str(exc) or "Invalid SQL"
-        return [issue["code"] for issue in report["semantic"]["findings"]]
+        return [issue["detail"] if issue["code"]=="PLAN_MISMATCH" else issue["code"] for issue in report["semantic"]["findings"]]
     return review

@@ -51,13 +51,14 @@ memory = Memory()
 
 class SQLRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    planned: bool = False
     sql: str = Field(min_length=1, max_length=MAX_SQL)
     question: str | None = Field(default=None, min_length=1, max_length=2000)
 
 
-def guarded(sql: str, execute: bool, question=None):
+def guarded(sql: str, execute: bool, question=None, planned=False):
     try:
-        return run(engine, read_catalog(), sql, execute=execute, question=question)
+        return run(engine, read_catalog(), sql, execute=execute, question=question, planned=planned)
     except Rejected as exc:
         raise HTTPException(422, str(exc)) from exc
     except Unavailable as exc:
@@ -66,21 +67,21 @@ def guarded(sql: str, execute: bool, question=None):
 
 @app.post("/sql/validate")
 def check_sql(request: SQLRequest):
-    return guarded(request.sql, False, request.question)
+    return guarded(request.sql, False, request.question, request.planned)
 
 
 @app.post("/sql/execute")
 def execute_sql(request: SQLRequest):
-    return guarded(request.sql, True, request.question)
+    return guarded(request.sql, True, request.question, request.planned)
 
 
 @app.post("/agent/propose", summary="Draft unverified SQL without executing it")
-def draft(question: Question, mode: Literal["hybrid", "full"] = "hybrid") -> Proposal:
+def draft(question: Question, mode: Literal["hybrid", "full", "planned"] = "hybrid") -> Proposal:
     try:
         with httpx.Client(timeout=60, trust_env=False) as client:
             provider = Provider(model_settings, client)
             catalog = read_catalog()
-            return propose(question, catalog, provider, mode, reviewer(engine, catalog, question.question))
+            return propose(question, catalog, provider, mode, reviewer(engine, catalog, question.question, mode=="planned"))
     except ModelError as exc:
         raise HTTPException(exc.status, str(exc)) from exc
 
@@ -108,17 +109,17 @@ def forget(request: Forget):
 
 
 @app.post("/agent/chat")
-def chat(turn: Turn, mode: Literal["hybrid", "full"] = "hybrid"):
+def chat(turn: Turn, mode: Literal["hybrid", "full", "planned"] = "hybrid"):
     prior = memory.read(turn.conversation_id)
     state, changed = resolve(turn.question, None if turn.new_topic else prior)
     proposal = review = None
     action = "clarify" if state.clarification else "resolved"
     if not state.clarification and not turn.preview_only:
         request = Question(question=state.resolved)
-        proposal = draft(request, mode) if mode == "full" else draft(request)
+        proposal = draft(request, mode) if mode != "hybrid" else draft(request)
         action = proposal.action
         if action == "query":
-            review = guarded(proposal.sql, False, state.resolved)
+            review = guarded(proposal.sql, False, state.resolved, mode=="planned")
             if review["semantic"]["findings"]:
                 action = "review"
         elif action == "clarify":

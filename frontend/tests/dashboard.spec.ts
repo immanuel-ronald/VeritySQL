@@ -3,10 +3,11 @@ test("live model comparison and SQL drafting", async ({page})=>{
   test.skip(process.env.VERITY_TEST_RUNNING !== "qwen","Requires native Qwen launcher")
   await page.goto("/")
   await page.getByRole("button",{name:"Evaluation lab"}).click()
+  await expect(page.getByText("Phase 12 planning comparison")).toBeVisible()
   await expect(page.getByText("Paired model comparison")).toBeVisible()
   await page.screenshot({path:"../.tools/paired.png",fullPage:true})
   await page.getByRole("button",{name:"New query"}).click()
-  for(const mode of ["full","hybrid"]){
+  for(const mode of ["full","hybrid","planned"]){
     await page.getByLabel("Schema context").selectOption(mode)
     await page.getByLabel("Question",{exact:true}).fill("How many completed orders used SAVE5?")
     await page.getByRole("button",{name:"Draft SQL"}).click()

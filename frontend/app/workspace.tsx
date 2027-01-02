@@ -25,7 +25,7 @@ import { api, examples, Report, Entry, csv } from "./data";
 type Chat = {
   conversation_id: string | null;
   context: { resolved: string; clarification?: string };
-  proposal?: { message: string; sql: string | null };
+  proposal?: { plan: string[]; message: string; sql: string | null };
   validation?: Report;
 };
 export function Workspace({
@@ -107,7 +107,7 @@ export function Workspace({
         ...chat,
         question,
         data.context.clarification ||
-          data.proposal?.message ||
+          (retrieval === "planned" && data.proposal?.sql ? data.proposal.plan.join(" | ") : data.proposal?.message) ||
           data.context.resolved,
       ]);
       setSQL(data.proposal?.sql || "");
@@ -123,6 +123,7 @@ export function Workspace({
         await api<Report>(run ? "sql/execute" : "sql/validate", {
           sql,
           question: intent || undefined,
+          planned: retrieval === "planned",
         }),
       ),
     );
@@ -204,6 +205,7 @@ export function Workspace({
                   value={retrieval}
                   onChange={(e) => setRetrieval(e.target.value)}
                 >
+                  <option value="planned">Adaptive SQL planner</option>
                   <option value="hybrid">Graph-aware hybrid</option>
                   <option value="full">Full schema</option>
                 </select>

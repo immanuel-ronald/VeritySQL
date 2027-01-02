@@ -1,0 +1,696 @@
+{
+  "measured_utc": "2027-01-02T07:58:26.204758+00:00",
+  "workers": 4,
+  "prompt_format": "compact",
+  "elapsed_seconds": 41.81,
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {
+      "kind": "live",
+      "mode": "full",
+      "model": "Qwen2.5-Coder-3B-Instruct-Q4_K_M",
+      "cases": 30,
+      "sql_cases": 24,
+      "matched": 17,
+      "counts": {
+        "mismatch": 5,
+        "matched": 17,
+        "rejected": 2,
+        "wrong_action": 2,
+        "correct_action": 4
+      },
+      "tokens": {
+        "input_tokens": 22564,
+        "output_tokens": 1376
+      },
+      "usage_count": 30,
+      "decisions_correct": 28,
+      "p50_ms": 2358.93,
+      "p95_ms": 5606.08,
+      "details": [
+        {
+          "id": "fresh01",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 787,
+          "output_tokens": 30,
+          "ms": 5606.08
+        },
+        {
+          "id": "fresh02",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 796,
+          "output_tokens": 61,
+          "ms": 7086.64
+        },
+        {
+          "id": "fresh03",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 797,
+          "output_tokens": 34,
+          "ms": 2259.28
+        },
+        {
+          "id": "fresh04",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 804,
+          "output_tokens": 70,
+          "ms": 3566.68
+        },
+        {
+          "id": "fresh05",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 790,
+          "output_tokens": 30,
+          "ms": 1427.46
+        },
+        {
+          "id": "fresh06",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 795,
+          "output_tokens": 33,
+          "ms": 1448.79
+        },
+        {
+          "id": "fresh07",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 793,
+          "output_tokens": 26,
+          "ms": 1859.42
+        },
+        {
+          "id": "fresh08",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 803,
+          "output_tokens": 41,
+          "ms": 3036.49
+        },
+        {
+          "id": "fresh09",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 793,
+          "output_tokens": 30,
+          "ms": 2052.3
+        },
+        {
+          "id": "fresh10",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 797,
+          "output_tokens": 37,
+          "ms": 1969.3
+        },
+        {
+          "id": "fresh11",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 792,
+          "output_tokens": 47,
+          "ms": 2484.39
+        },
+        {
+          "id": "fresh12",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 815,
+          "output_tokens": 29,
+          "ms": 1754.91
+        },
+        {
+          "id": "fresh13",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 826,
+          "output_tokens": 41,
+          "ms": 2380.43
+        },
+        {
+          "id": "fresh14",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 790,
+          "output_tokens": 42,
+          "ms": 2359.79
+        },
+        {
+          "id": "fresh15",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 791,
+          "output_tokens": 46,
+          "ms": 2358.93
+        },
+        {
+          "id": "fresh16",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 792,
+          "output_tokens": 43,
+          "ms": 2274.01
+        },
+        {
+          "id": "fresh17",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 799,
+          "output_tokens": 51,
+          "ms": 3359.28
+        },
+        {
+          "id": "fresh18",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 1669,
+          "output_tokens": 70,
+          "ms": 3620.65
+        },
+        {
+          "id": "fresh19",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 809,
+          "output_tokens": 67,
+          "ms": 3428.24
+        },
+        {
+          "id": "fresh20",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 792,
+          "output_tokens": 35,
+          "ms": 1892.48
+        },
+        {
+          "id": "fresh21",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 794,
+          "output_tokens": 40,
+          "ms": 2304.76
+        },
+        {
+          "id": "fresh22",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 818,
+          "output_tokens": 105,
+          "ms": 4318.59
+        },
+        {
+          "id": "fresh23",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 855,
+          "output_tokens": 106,
+          "ms": 4057.95
+        },
+        {
+          "id": "fresh24",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 1690,
+          "output_tokens": 114,
+          "ms": 5198.98
+        },
+        {
+          "id": "fresh25",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "repairs": 0,
+          "input_tokens": 789,
+          "output_tokens": 70,
+          "ms": 3078.97
+        },
+        {
+          "id": "fresh26",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "repairs": 0,
+          "input_tokens": 788,
+          "output_tokens": 78,
+          "ms": 3205.23
+        },
+        {
+          "id": "fresh27",
+          "expected": "clarify",
+          "action": "clarify",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 1.54
+        },
+        {
+          "id": "fresh28",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 0.6
+        },
+        {
+          "id": "fresh29",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 1.03
+        },
+        {
+          "id": "fresh30",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 1.55
+        }
+      ]
+    },
+    {
+      "kind": "live",
+      "mode": "hybrid",
+      "model": "Qwen2.5-Coder-3B-Instruct-Q4_K_M",
+      "cases": 30,
+      "sql_cases": 24,
+      "matched": 20,
+      "counts": {
+        "mismatch": 3,
+        "matched": 20,
+        "rejected": 1,
+        "wrong_action": 2,
+        "correct_action": 4
+      },
+      "tokens": {
+        "input_tokens": 13872,
+        "output_tokens": 1436
+      },
+      "usage_count": 30,
+      "decisions_correct": 28,
+      "p50_ms": 2423.23,
+      "p95_ms": 5552.68,
+      "details": [
+        {
+          "id": "fresh01",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 470,
+          "output_tokens": 30,
+          "ms": 5552.68
+        },
+        {
+          "id": "fresh02",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 440,
+          "output_tokens": 61,
+          "ms": 7181.02
+        },
+        {
+          "id": "fresh03",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 414,
+          "output_tokens": 34,
+          "ms": 2230.52
+        },
+        {
+          "id": "fresh04",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 459,
+          "output_tokens": 69,
+          "ms": 3647.26
+        },
+        {
+          "id": "fresh05",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 436,
+          "output_tokens": 30,
+          "ms": 1424.94
+        },
+        {
+          "id": "fresh06",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 473,
+          "output_tokens": 33,
+          "ms": 1565.11
+        },
+        {
+          "id": "fresh07",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 432,
+          "output_tokens": 27,
+          "ms": 2250.72
+        },
+        {
+          "id": "fresh08",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 452,
+          "output_tokens": 36,
+          "ms": 2701.08
+        },
+        {
+          "id": "fresh09",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 480,
+          "output_tokens": 30,
+          "ms": 2075.16
+        },
+        {
+          "id": "fresh10",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 452,
+          "output_tokens": 44,
+          "ms": 2413.69
+        },
+        {
+          "id": "fresh11",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 447,
+          "output_tokens": 47,
+          "ms": 2477.62
+        },
+        {
+          "id": "fresh12",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 467,
+          "output_tokens": 29,
+          "ms": 1772.78
+        },
+        {
+          "id": "fresh13",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 580,
+          "output_tokens": 42,
+          "ms": 2423.23
+        },
+        {
+          "id": "fresh14",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 553,
+          "output_tokens": 41,
+          "ms": 2372.37
+        },
+        {
+          "id": "fresh15",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 509,
+          "output_tokens": 48,
+          "ms": 2910.41
+        },
+        {
+          "id": "fresh16",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 455,
+          "output_tokens": 43,
+          "ms": 1931.37
+        },
+        {
+          "id": "fresh17",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 487,
+          "output_tokens": 51,
+          "ms": 3322.52
+        },
+        {
+          "id": "fresh18",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 1,
+          "input_tokens": 939,
+          "output_tokens": 89,
+          "ms": 4857.81
+        },
+        {
+          "id": "fresh19",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 455,
+          "output_tokens": 71,
+          "ms": 3754.94
+        },
+        {
+          "id": "fresh20",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 436,
+          "output_tokens": 35,
+          "ms": 1572.21
+        },
+        {
+          "id": "fresh21",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 444,
+          "output_tokens": 48,
+          "ms": 2592.61
+        },
+        {
+          "id": "fresh22",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 467,
+          "output_tokens": 98,
+          "ms": 3966.04
+        },
+        {
+          "id": "fresh23",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 523,
+          "output_tokens": 106,
+          "ms": 4055.28
+        },
+        {
+          "id": "fresh24",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 1067,
+          "output_tokens": 115,
+          "ms": 5520.7
+        },
+        {
+          "id": "fresh25",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "repairs": 0,
+          "input_tokens": 511,
+          "output_tokens": 54,
+          "ms": 2528.29
+        },
+        {
+          "id": "fresh26",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "repairs": 1,
+          "input_tokens": 1024,
+          "output_tokens": 125,
+          "ms": 4286.12
+        },
+        {
+          "id": "fresh27",
+          "expected": "clarify",
+          "action": "clarify",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 2.25
+        },
+        {
+          "id": "fresh28",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 1.01
+        },
+        {
+          "id": "fresh29",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 2.19
+        },
+        {
+          "id": "fresh30",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "repairs": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ms": 2.15
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "both": [
+      "fresh02",
+      "fresh03",
+      "fresh04",
+      "fresh05",
+      "fresh06",
+      "fresh07",
+      "fresh08",
+      "fresh09",
+      "fresh12",
+      "fresh13",
+      "fresh14",
+      "fresh15",
+      "fresh16",
+      "fresh17",
+      "fresh19",
+      "fresh20",
+      "fresh23"
+    ],
+    "full_only": [],
+    "hybrid_only": [
+      "fresh10",
+      "fresh18",
+      "fresh22"
+    ],
+    "neither": [
+      "fresh01",
+      "fresh11",
+      "fresh21",
+      "fresh24"
+    ]
+  },
+  "dataset": "fresh",
+  "max_repairs": 1,
+  "fixture_hash": "0824ada23bb397d7068237227b0f958030f4862e0c92cf86b14ab2ce6bfebc14"
+}
