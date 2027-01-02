@@ -1,0 +1,66 @@
+version: "2.4"
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: veritysql
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Missing database password}
+      READER_PASSWORD: ${READER_PASSWORD:?Missing reader password}
+    volumes:
+      - demo:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./db/store.sql:/opt/verity/store.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U postgres -d veritysql -Atc 'SELECT count(*) FROM analytics.orders' | grep -qx 50000"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    networks: [data]
+  api:
+    image: veritysql-api:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PG_HOST: db
+      PG_PORT: "5432"
+      READER_PASSWORD: ${READER_PASSWORD:?Missing reader password}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      VERITY_MODEL: ${VERITY_MODEL:-gpt-5.4-mini}
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready',timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+    networks: [data, app]
+    security_opt: ["no-new-privileges:true"]
+  web:
+    image: veritysql-web:local
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      VERITY_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3010}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+    networks: [app]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  data:
+    internal: true
+  app:
+volumes:
+  demo:
+

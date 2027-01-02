@@ -1,0 +1,749 @@
+{
+  "measured_utc": "2027-01-01T03:31:41.357634+00:00",
+  "runs": [
+    {
+      "kind": "reference",
+      "mode": null,
+      "model": null,
+      "cases": 104,
+      "sql_cases": 104,
+      "matched": 104,
+      "counts": {
+        "matched": 104
+      },
+      "decisions_correct": null,
+      "p50_ms": 78.92,
+      "p95_ms": 759.7,
+      "details": [
+        {
+          "id": "q1-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 176.46
+        },
+        {
+          "id": "q1-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 77.65
+        },
+        {
+          "id": "q1-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 71.95
+        },
+        {
+          "id": "q1-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 78.22
+        },
+        {
+          "id": "q2-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 78.92
+        },
+        {
+          "id": "q2-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 93.37
+        },
+        {
+          "id": "q2-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 74.17
+        },
+        {
+          "id": "q2-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 78.68
+        },
+        {
+          "id": "q3-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 78.35
+        },
+        {
+          "id": "q3-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 85.29
+        },
+        {
+          "id": "q3-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 77.72
+        },
+        {
+          "id": "q3-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 89.77
+        },
+        {
+          "id": "q4-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 233.66
+        },
+        {
+          "id": "q4-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 185.42
+        },
+        {
+          "id": "q4-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 182.43
+        },
+        {
+          "id": "q4-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 200.28
+        },
+        {
+          "id": "q5-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 94.43
+        },
+        {
+          "id": "q5-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 80.39
+        },
+        {
+          "id": "q5-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 76.08
+        },
+        {
+          "id": "q5-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 79.35
+        },
+        {
+          "id": "q6-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 86.46
+        },
+        {
+          "id": "q6-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 99.41
+        },
+        {
+          "id": "q6-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 91.42
+        },
+        {
+          "id": "q6-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 86.0
+        },
+        {
+          "id": "q7-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 35.06
+        },
+        {
+          "id": "q7-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 22.01
+        },
+        {
+          "id": "q7-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 22.36
+        },
+        {
+          "id": "q7-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 22.32
+        },
+        {
+          "id": "q8-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 32.11
+        },
+        {
+          "id": "q8-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 164.98
+        },
+        {
+          "id": "q8-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 35.33
+        },
+        {
+          "id": "q8-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 35.21
+        },
+        {
+          "id": "q9-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 743.66
+        },
+        {
+          "id": "q9-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 735.72
+        },
+        {
+          "id": "q9-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 759.7
+        },
+        {
+          "id": "q9-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 905.11
+        },
+        {
+          "id": "q10-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 406.24
+        },
+        {
+          "id": "q10-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 292.7
+        },
+        {
+          "id": "q10-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 299.95
+        },
+        {
+          "id": "q10-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 311.66
+        },
+        {
+          "id": "q11-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 337.34
+        },
+        {
+          "id": "q11-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 361.74
+        },
+        {
+          "id": "q11-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 693.05
+        },
+        {
+          "id": "q11-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 686.22
+        },
+        {
+          "id": "q12-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 843.42
+        },
+        {
+          "id": "q12-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 899.0
+        },
+        {
+          "id": "q12-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 913.83
+        },
+        {
+          "id": "q12-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 1038.22
+        },
+        {
+          "id": "q13-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 34.65
+        },
+        {
+          "id": "q13-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 37.11
+        },
+        {
+          "id": "q13-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 42.24
+        },
+        {
+          "id": "q13-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 47.63
+        },
+        {
+          "id": "q14-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 46.68
+        },
+        {
+          "id": "q14-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 45.2
+        },
+        {
+          "id": "q14-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 43.3
+        },
+        {
+          "id": "q14-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 42.25
+        },
+        {
+          "id": "q15-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 173.4
+        },
+        {
+          "id": "q15-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 114.18
+        },
+        {
+          "id": "q15-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 118.09
+        },
+        {
+          "id": "q15-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 107.46
+        },
+        {
+          "id": "q16-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 111.34
+        },
+        {
+          "id": "q16-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 101.46
+        },
+        {
+          "id": "q16-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 100.86
+        },
+        {
+          "id": "q16-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 104.05
+        },
+        {
+          "id": "q17-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 101.78
+        },
+        {
+          "id": "q17-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 99.23
+        },
+        {
+          "id": "q17-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 113.09
+        },
+        {
+          "id": "q17-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 106.87
+        },
+        {
+          "id": "q18-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 146.03
+        },
+        {
+          "id": "q18-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 117.84
+        },
+        {
+          "id": "q18-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 117.06
+        },
+        {
+          "id": "q18-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 127.57
+        },
+        {
+          "id": "q19-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 75.4
+        },
+        {
+          "id": "q19-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 78.59
+        },
+        {
+          "id": "q19-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 76.77
+        },
+        {
+          "id": "q19-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 73.83
+        },
+        {
+          "id": "q20-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 372.76
+        },
+        {
+          "id": "q20-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 344.17
+        },
+        {
+          "id": "q20-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 360.08
+        },
+        {
+          "id": "q20-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 302.19
+        },
+        {
+          "id": "q21-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 62.06
+        },
+        {
+          "id": "q21-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 56.11
+        },
+        {
+          "id": "q21-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 73.92
+        },
+        {
+          "id": "q21-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 64.83
+        },
+        {
+          "id": "q22-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 27.44
+        },
+        {
+          "id": "q22-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 25.48
+        },
+        {
+          "id": "q22-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 24.65
+        },
+        {
+          "id": "q22-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 24.96
+        },
+        {
+          "id": "q23-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 43.36
+        },
+        {
+          "id": "q23-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 30.53
+        },
+        {
+          "id": "q23-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 30.41
+        },
+        {
+          "id": "q23-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 29.89
+        },
+        {
+          "id": "q24-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 71.98
+        },
+        {
+          "id": "q24-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 62.9
+        },
+        {
+          "id": "q24-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 58.28
+        },
+        {
+          "id": "q24-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 59.02
+        },
+        {
+          "id": "q25-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 34.22
+        },
+        {
+          "id": "q25-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 30.37
+        },
+        {
+          "id": "q25-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 32.17
+        },
+        {
+          "id": "q25-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 30.41
+        },
+        {
+          "id": "q26-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 32.76
+        },
+        {
+          "id": "q26-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 32.58
+        },
+        {
+          "id": "q26-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 33.76
+        },
+        {
+          "id": "q26-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "ms": 34.24
+        }
+      ]
+    }
+  ]
+}

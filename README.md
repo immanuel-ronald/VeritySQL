@@ -1,7 +1,158 @@
 # VeritySQL
 
-Phase 1 provides a live system status page and a restricted PostgreSQL connection.
-No model key is required. Query generation is planned for a later phase.
+## Live local model and paired benchmark
+
+The Windows launcher supports Qwen2.5-Coder-1.5B-Instruct Q4_K_M through
+llama.cpp b13895. The optional installer downloads the pinned Windows Vulkan
+runtime and model (about 1.15 GB total) and checks their SHA-256 digests.
+The assets live in ignored .tools and are already present on the development machine.
+This setup is for the native dashboard on port 3000. The Docker service on
+3010 runs separately and cannot access a host-only inference endpoint.
+
+After the Phase 2 store initialization, retrieval setup and frontend build:
+
+```powershell
+# First-time installation only
+.\backend\.venv\Scripts\python backend/local_model.py
+.\.tools\llama\llama-server.exe --list-devices
+# Set this to the NVIDIA device on the current machine
+$env:VERITY_DEVICE = "Vulkan1"
+.\backend\.venv\Scripts\python backend/serve.py --qwen
+```
+
+The launcher starts inference on 127.0.0.1:8091 with a local key, FastAPI on
+8000 and Next.js on 3000. Keep it running. Use the AI workspace schema
+selector to compare modes interactively. In another terminal use
+`.\backend\.venv\Scripts\python backend/serve.py stop` to stop the native stack.
+Keep the service private. Model proposals can pass static checks and still
+answer the wrong question. Review the SQL before using results.
+
+To run the paired experiment while the local services are up:
+
+```powershell
+$env:VERITY_STORE = "local"
+$env:VERITY_PROVIDER = "llamacpp"
+$env:VERITY_MODEL = "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M"
+$env:VERITY_FORMAT = "compact"
+.\backend\.venv\Scripts\python backend/paired.py
+```
+
+The runner alternates submission order within each pair and uses four
+concurrent requests. Timing includes retrieval, local inference, guards and
+result comparison after loading the catalog. No reference SQL or expected
+answers are sent to the model. Prompt caching is disabled, temperature is zero,
+seed is 42, and both arms have a 512-token generation limit. Model output may
+still vary with GPU batching. The compact protocol uses table definitions
+and explicit join predicates plus a two-field response. Setting VERITY_FORMAT
+to verbose uses the original metadata JSON and six-field response.
+
+Full runs overwrite [compact results](evaluation/live.json) or
+[verbose results](evaluation/verbose.json). A shorter run with --limit 3
+writes ignored evaluation/smoke.json. The latest detailed proposals for
+diagnosis are kept in ignored .tools/paired.jsonl. The Evaluation lab reads
+the compact report when the page opens. Compare approaches within a format,
+since both prompt representation and response schema changed across formats.
+There are 26 query templates with four variants each, plus eight clarification
+and eight refusal controls. This is a development set used during retrieval tuning.
+
+## Phase 10 · Private Docker deployment
+
+The local stack runs at **http://127.0.0.1:3010** on Windows through Docker
+in Ubuntu 22.04 on WSL. Only the web port is published on loopback. The
+API and database use internal container addresses. Keep this unauthenticated
+demo private. Use only the synthetic store. No cloud resources are required.
+
+From the repository root in PowerShell:
+
+```powershell
+.\deploy.ps1 ps       # service health
+.\deploy.ps1 stop     # stop this stack
+.\deploy.ps1 start    # restart existing containers
+.\deploy.ps1 refresh  # rebuild after edits, then recreate with the same volume
+```
+
+Keep the terminal running after start, up or refresh. The launcher waits on
+the web container so Windows does not suspend an idle WSL distribution. Run
+ps or stop from another terminal. After a Windows reboot use start again.
+
+For a fresh workspace, install the backend environment, run
+`backend/setup_retrieval.py` (Phase 6) and use `.\deploy.ps1 up`.
+The script expects standalone docker-compose inside Ubuntu-22.04. It generates
+passwords once in ignored .tools/deploy.env. Protect that file. Don't regenerate
+it for an existing database volume. To use Compose v2 directly, create this
+file with independent POSTGRES_PASSWORD and READER_PASSWORD values, then run
+`docker compose --env-file .tools/deploy.env -p veritysql10 -f deploy.yaml up -d --build`.
+The first start initializes pgvector and the fixture in a separate named volume.
+The host store on 55489 and Phase 1 compose.yaml are independent.
+
+Only add OPENAI_API_KEY to the private deployment environment if you intend
+to enable paid requests. The container defaults to OpenAI. Local Ollama applies
+to the native setup. Deployment changes and new reports require a refresh.
+The dashboard image contains a snapshot of the synthetic store.
+
+### Benchmarking
+
+Run from backend with VERITY_STORE=local and the native Phase 2 fixture running.
+Use the locked virtual environment. These commands overwrite their named reports.
+
+```powershell
+$env:VERITY_STORE = "local"
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python score.py
+.\.venv\Scripts\python measure_retrieval.py
+.\.venv\Scripts\python measure_semantic.py
+.\.venv\Scripts\python measure_semantic.py --business
+```
+
+[Reference timings](evaluation/reference.json) measure a sequential pass of
+validated, question-aware execution and result comparison on a preloaded catalog.
+They exclude HTTP, discovery and model inference. Percentiles use nearest rank.
+The fixture is a development set. No independent generalization claim is implied.
+
+For live model scoring configure the native provider (Phase 4), then run
+`score.py --live --mode hybrid --limit 3` with the same interpreter for three
+requests, or `score.py --live --mode both --limit 120` for up to 240 billable
+requests. This explicitly runs generated queries through the guard on the
+synthetic store. A control question never executes SQL. Query matches require
+the saved row and column order and numerically equivalent values. Held, invalid,
+truncated or missing proposals count against the SQL score. Clarification and
+decline scores check action choice only. Output evaluation/live.json records
+per-case outcomes and elapsed times, without generated SQL or result rows.
+For the browser checks set VERITY_TEST_RUNNING=docker and run
+`npx.cmd playwright test` from frontend while the Docker stack is healthy.
+
+## Phase 9 · Analytics dashboard
+
+On this Windows workspace the synthetic store and production frontend are already built.
+Run from the project root and visit http://127.0.0.1:3000.
+
+```powershell
+.\backend\.venv\Scripts\python backend/serve.py
+```
+
+Stop with Ctrl+C or run the same command with `stop` appended in a second terminal.
+The launcher uses the local fixture on 55489 and FastAPI on 8000. It leaves a
+previously running fixture online. For a fresh checkout, first follow the
+Python and Phase 2 fixture setup, install retrieval assets (Phase 6), then
+run `npm.cmd ci` and `npm.cmd run build -- --webpack` in frontend.
+
+The overview compares completed orders in the full or half year of 2025
+against the matching 2024 period. Customers are distinct buyers in each
+period. Select a metric card to change the trend. When live reports fail,
+the overview labels the bundled fixture snapshot. Regenerate it from backend
+with the synthetic store running, VERITY_STORE=local and `uv run python dashboard.py`.
+Rebuild the frontend after regenerating. Never bundle private store data.
+
+Choose a suggested query and Run SQL to try the guarded executor without an
+LLM. Try Verification → Load double-counting example → Verify to inspect a hold.
+Conversation preview is local. Draft SQL requires a provider (Phase 4).
+Query history uses sessionStorage for up to 50 checks or executions per tab,
+including question text and SQL. Clear it in Query history. Evaluation lab
+reads saved benchmarks. The knowledge base is read-only. Keep the app on loopback.
+
+For browser tests, start only the Phase 2 store. With ports 3019 and 8000
+free and Chrome installed, run `npx.cmd playwright test` from frontend after
+the production build. Tests start their own web and API servers.
 
 ## Local setup
 

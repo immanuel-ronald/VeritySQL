@@ -4,6 +4,7 @@ from agent import context
 from retrieval import retrieve
 from business import BOOK
 from conversation import Memory, Turn, resolve
+from dashboard import evaluation, reports
 import httpx
 from agent import ModelError, ModelSettings, Proposal, Provider, Question, propose
 from pathlib import Path
@@ -21,6 +22,7 @@ from sqlalchemy.exc import SQLAlchemyError
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=Path(__file__).resolve().parents[1] / ".env", extra="ignore")
     pg_port: int = 55432
+    pg_host: str = "127.0.0.1"
     reader_password: SecretStr | None = None
 
 
@@ -30,14 +32,14 @@ if os.getenv("VERITY_STORE") == "local":
     from dotenv import dotenv_values
 
     local = dotenv_values(root / ".tools/store/.env")
-    settings = Settings(_env_file=None, pg_port=int(local["PG_PORT"]),
+    settings = Settings(_env_file=None, pg_host="127.0.0.1", pg_port=int(local["PG_PORT"]),
                         reader_password=local["READER_PASSWORD"])
 else:
     settings = Settings()
 engine = create_engine(
     URL.create("postgresql+psycopg", username="verity_reader",
                password=settings.reader_password.get_secret_value() if settings.reader_password else None,
-               host="127.0.0.1", port=settings.pg_port, database="veritysql"),
+               host=settings.pg_host, port=settings.pg_port, database="veritysql"),
     connect_args={"connect_timeout": 3},
     pool_pre_ping=True,
     pool_timeout=3,
@@ -105,13 +107,14 @@ def forget(request: Forget):
 
 
 @app.post("/agent/chat")
-def chat(turn: Turn):
+def chat(turn: Turn, mode: Literal["hybrid", "full"] = "hybrid"):
     prior = memory.read(turn.conversation_id)
     state, changed = resolve(turn.question, None if turn.new_topic else prior)
     proposal = review = None
     action = "clarify" if state.clarification else "resolved"
     if not state.clarification and not turn.preview_only:
-        proposal = draft(Question(question=state.resolved))
+        request = Question(question=state.resolved)
+        proposal = draft(request, mode) if mode == "full" else draft(request)
         action = proposal.action
         if action == "query":
             review = guarded(proposal.sql, False, state.resolved)
@@ -151,6 +154,19 @@ def join_paths(source: str, target: str, limit: int = Query(5, ge=1, le=10),
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/dashboard")
+def dashboard(period: Literal["2025", "H1 2025", "H2 2025"] = "2025"):
+    try:
+        return reports(engine, read_catalog(), period)
+    except (Unavailable, Rejected):
+        raise HTTPException(503, "Store reports unavailable") from None
+
+
+@app.get("/evaluation")
+def benchmarks():
+    return evaluation()
 
 
 def probe():

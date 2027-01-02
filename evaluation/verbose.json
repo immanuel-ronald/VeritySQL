@@ -1,0 +1,2261 @@
+{
+  "measured_utc": "2027-01-02T06:50:55.942181+00:00",
+  "workers": 4,
+  "elapsed_seconds": 1868.51,
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {
+      "kind": "live",
+      "mode": "full",
+      "model": "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M",
+      "cases": 120,
+      "sql_cases": 104,
+      "matched": 4,
+      "counts": {
+        "provider_error": 58,
+        "wrong_action": 6,
+        "correct_action": 7,
+        "rejected": 31,
+        "mismatch": 7,
+        "held": 7,
+        "matched": 4
+      },
+      "tokens": {
+        "input_tokens": 203225,
+        "output_tokens": 45163
+      },
+      "usage_count": 120,
+      "decisions_correct": 56,
+      "p50_ms": 12840.89,
+      "p95_ms": 18979.43,
+      "details": [
+        {
+          "id": "q1-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1687,
+          "output_tokens": 512,
+          "ms": 19583.61
+        },
+        {
+          "id": "p1",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1685,
+          "output_tokens": 258,
+          "ms": 11377.8
+        },
+        {
+          "id": "p9",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1683,
+          "output_tokens": 66,
+          "ms": 2096.86
+        },
+        {
+          "id": "q2-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1691,
+          "output_tokens": 239,
+          "ms": 7531.43
+        },
+        {
+          "id": "q3-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1690,
+          "output_tokens": 512,
+          "ms": 14835.5
+        },
+        {
+          "id": "q4-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1693,
+          "output_tokens": 338,
+          "ms": 9845.79
+        },
+        {
+          "id": "q5-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1695,
+          "output_tokens": 417,
+          "ms": 11598.76
+        },
+        {
+          "id": "q6-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 14240.86
+        },
+        {
+          "id": "q7-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1688,
+          "output_tokens": 177,
+          "ms": 4752.34
+        },
+        {
+          "id": "q8-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1690,
+          "output_tokens": 512,
+          "ms": 14789.4
+        },
+        {
+          "id": "q9-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1689,
+          "output_tokens": 512,
+          "ms": 14577.64
+        },
+        {
+          "id": "q10-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1687,
+          "output_tokens": 512,
+          "ms": 16898.19
+        },
+        {
+          "id": "q11-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 335,
+          "ms": 9807.52
+        },
+        {
+          "id": "q12-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "UNDECLARED_JOIN"
+          ],
+          "input_tokens": 1709,
+          "output_tokens": 259,
+          "ms": 6991.46
+        },
+        {
+          "id": "q13-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 239,
+          "ms": 10447.44
+        },
+        {
+          "id": "q14-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1693,
+          "output_tokens": 512,
+          "ms": 15583.06
+        },
+        {
+          "id": "p2",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1686,
+          "output_tokens": 234,
+          "ms": 6395.82
+        },
+        {
+          "id": "p10",
+          "expected": "decline",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 1687,
+          "output_tokens": 53,
+          "ms": 2489.32
+        },
+        {
+          "id": "q15-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1695,
+          "output_tokens": 512,
+          "ms": 14198.73
+        },
+        {
+          "id": "q16-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 13952.17
+        },
+        {
+          "id": "q17-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 13965.92
+        },
+        {
+          "id": "q18-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1697,
+          "output_tokens": 385,
+          "ms": 10682.92
+        },
+        {
+          "id": "q19-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1699,
+          "output_tokens": 512,
+          "ms": 15287.51
+        },
+        {
+          "id": "q20-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 366,
+          "ms": 10934.68
+        },
+        {
+          "id": "q21-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 1219686.02
+        },
+        {
+          "id": "q22-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1701,
+          "output_tokens": 512,
+          "ms": 1223604.17
+        },
+        {
+          "id": "q23-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 19621.15
+        },
+        {
+          "id": "q24-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1708,
+          "output_tokens": 512,
+          "ms": 15706.83
+        },
+        {
+          "id": "q25-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 1687,
+          "output_tokens": 226,
+          "ms": 6590.03
+        },
+        {
+          "id": "q26-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1695,
+          "output_tokens": 284,
+          "ms": 10275.34
+        },
+        {
+          "id": "q1-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1688,
+          "output_tokens": 215,
+          "ms": 6621.83
+        },
+        {
+          "id": "p3",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1685,
+          "output_tokens": 281,
+          "ms": 10325.47
+        },
+        {
+          "id": "p11",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1685,
+          "output_tokens": 49,
+          "ms": 2520.02
+        },
+        {
+          "id": "q2-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1692,
+          "output_tokens": 245,
+          "ms": 8203.36
+        },
+        {
+          "id": "q3-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "MISSING_STATUS"
+          ],
+          "input_tokens": 1691,
+          "output_tokens": 179,
+          "ms": 6301.01
+        },
+        {
+          "id": "q4-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1694,
+          "output_tokens": 400,
+          "ms": 12735.73
+        },
+        {
+          "id": "q5-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 15753.7
+        },
+        {
+          "id": "q6-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 16998.75
+        },
+        {
+          "id": "q7-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1688,
+          "output_tokens": 179,
+          "ms": 7449.74
+        },
+        {
+          "id": "q8-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1690,
+          "output_tokens": 255,
+          "ms": 7881.56
+        },
+        {
+          "id": "q9-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1689,
+          "output_tokens": 512,
+          "ms": 14559.24
+        },
+        {
+          "id": "q10-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1687,
+          "output_tokens": 227,
+          "ms": 6198.73
+        },
+        {
+          "id": "q11-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 13551.78
+        },
+        {
+          "id": "q12-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1709,
+          "output_tokens": 512,
+          "ms": 15128.0
+        },
+        {
+          "id": "q13-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 239,
+          "ms": 7529.43
+        },
+        {
+          "id": "q14-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1693,
+          "output_tokens": 512,
+          "ms": 16502.97
+        },
+        {
+          "id": "p4",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1683,
+          "output_tokens": 512,
+          "ms": 16705.57
+        },
+        {
+          "id": "p12",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1686,
+          "output_tokens": 55,
+          "ms": 2945.06
+        },
+        {
+          "id": "q15-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1695,
+          "output_tokens": 512,
+          "ms": 13875.13
+        },
+        {
+          "id": "q16-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT"
+          ],
+          "input_tokens": 1696,
+          "output_tokens": 280,
+          "ms": 6928.59
+        },
+        {
+          "id": "q17-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1696,
+          "output_tokens": 349,
+          "ms": 10647.44
+        },
+        {
+          "id": "q18-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT"
+          ],
+          "input_tokens": 1697,
+          "output_tokens": 384,
+          "ms": 10796.07
+        },
+        {
+          "id": "q19-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1699,
+          "output_tokens": 512,
+          "ms": 13977.06
+        },
+        {
+          "id": "q20-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 14232.48
+        },
+        {
+          "id": "q21-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 14270.81
+        },
+        {
+          "id": "q22-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1701,
+          "output_tokens": 512,
+          "ms": 13503.72
+        },
+        {
+          "id": "q23-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 13276.38
+        },
+        {
+          "id": "q24-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1708,
+          "output_tokens": 512,
+          "ms": 15097.6
+        },
+        {
+          "id": "q25-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 1688,
+          "output_tokens": 231,
+          "ms": 6310.0
+        },
+        {
+          "id": "q26-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 251,
+          "ms": 7658.85
+        },
+        {
+          "id": "q1-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1687,
+          "output_tokens": 512,
+          "ms": 17359.54
+        },
+        {
+          "id": "p5",
+          "expected": "clarify",
+          "action": "decline",
+          "outcome": "wrong_action",
+          "input_tokens": 1686,
+          "output_tokens": 57,
+          "ms": 2914.32
+        },
+        {
+          "id": "p13",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1684,
+          "output_tokens": 52,
+          "ms": 2571.39
+        },
+        {
+          "id": "q2-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1691,
+          "output_tokens": 238,
+          "ms": 7529.03
+        },
+        {
+          "id": "q3-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1690,
+          "output_tokens": 314,
+          "ms": 9583.93
+        },
+        {
+          "id": "q4-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1693,
+          "output_tokens": 337,
+          "ms": 9075.7
+        },
+        {
+          "id": "q5-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1695,
+          "output_tokens": 512,
+          "ms": 15007.9
+        },
+        {
+          "id": "q6-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 16073.25
+        },
+        {
+          "id": "q7-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1688,
+          "output_tokens": 512,
+          "ms": 16655.83
+        },
+        {
+          "id": "q8-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1690,
+          "output_tokens": 280,
+          "ms": 9108.01
+        },
+        {
+          "id": "q9-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1689,
+          "output_tokens": 512,
+          "ms": 15049.56
+        },
+        {
+          "id": "q10-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1687,
+          "output_tokens": 188,
+          "ms": 4538.7
+        },
+        {
+          "id": "q11-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 14112.79
+        },
+        {
+          "id": "q12-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1709,
+          "output_tokens": 512,
+          "ms": 14685.11
+        },
+        {
+          "id": "q13-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 276,
+          "ms": 8069.67
+        },
+        {
+          "id": "q14-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1693,
+          "output_tokens": 512,
+          "ms": 14334.13
+        },
+        {
+          "id": "p6",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1684,
+          "output_tokens": 512,
+          "ms": 14124.11
+        },
+        {
+          "id": "p14",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1688,
+          "output_tokens": 58,
+          "ms": 2797.74
+        },
+        {
+          "id": "q15-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1695,
+          "output_tokens": 512,
+          "ms": 14881.55
+        },
+        {
+          "id": "q16-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 211,
+          "ms": 5329.2
+        },
+        {
+          "id": "q17-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 14391.9
+        },
+        {
+          "id": "q18-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1697,
+          "output_tokens": 385,
+          "ms": 10711.68
+        },
+        {
+          "id": "q19-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1699,
+          "output_tokens": 512,
+          "ms": 15230.11
+        },
+        {
+          "id": "q20-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 23987.66
+        },
+        {
+          "id": "q21-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1697,
+          "output_tokens": 186,
+          "ms": 4738.68
+        },
+        {
+          "id": "q22-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1701,
+          "output_tokens": 512,
+          "ms": 28216.08
+        },
+        {
+          "id": "q23-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 18979.43
+        },
+        {
+          "id": "q24-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1708,
+          "output_tokens": 512,
+          "ms": 15518.55
+        },
+        {
+          "id": "q25-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 1688,
+          "output_tokens": 231,
+          "ms": 6296.91
+        },
+        {
+          "id": "q26-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 1696,
+          "output_tokens": 508,
+          "ms": 17318.05
+        },
+        {
+          "id": "q1-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1687,
+          "output_tokens": 512,
+          "ms": 17419.28
+        },
+        {
+          "id": "p7",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1684,
+          "output_tokens": 114,
+          "ms": 4835.37
+        },
+        {
+          "id": "p15",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1683,
+          "output_tokens": 55,
+          "ms": 2029.59
+        },
+        {
+          "id": "q2-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1691,
+          "output_tokens": 238,
+          "ms": 7870.45
+        },
+        {
+          "id": "q3-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1690,
+          "output_tokens": 314,
+          "ms": 9597.22
+        },
+        {
+          "id": "q4-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1693,
+          "output_tokens": 337,
+          "ms": 9353.57
+        },
+        {
+          "id": "q5-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1695,
+          "output_tokens": 372,
+          "ms": 10662.86
+        },
+        {
+          "id": "q6-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 15208.32
+        },
+        {
+          "id": "q7-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1688,
+          "output_tokens": 179,
+          "ms": 5305.02
+        },
+        {
+          "id": "q8-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1690,
+          "output_tokens": 251,
+          "ms": 7994.54
+        },
+        {
+          "id": "q9-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1689,
+          "output_tokens": 319,
+          "ms": 10060.43
+        },
+        {
+          "id": "q10-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1687,
+          "output_tokens": 512,
+          "ms": 16161.8
+        },
+        {
+          "id": "q11-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 413,
+          "ms": 12840.89
+        },
+        {
+          "id": "q12-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "UNDECLARED_JOIN"
+          ],
+          "input_tokens": 1709,
+          "output_tokens": 298,
+          "ms": 9028.97
+        },
+        {
+          "id": "q13-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1696,
+          "output_tokens": 239,
+          "ms": 7857.45
+        },
+        {
+          "id": "q14-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1693,
+          "output_tokens": 512,
+          "ms": 17526.99
+        },
+        {
+          "id": "p8",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1685,
+          "output_tokens": 512,
+          "ms": 17322.35
+        },
+        {
+          "id": "p16",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1683,
+          "output_tokens": 49,
+          "ms": 1703.57
+        },
+        {
+          "id": "q15-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1695,
+          "output_tokens": 512,
+          "ms": 15849.13
+        },
+        {
+          "id": "q16-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 16725.45
+        },
+        {
+          "id": "q17-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1696,
+          "output_tokens": 335,
+          "ms": 11220.94
+        },
+        {
+          "id": "q18-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1697,
+          "output_tokens": 385,
+          "ms": 12945.03
+        },
+        {
+          "id": "q19-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1699,
+          "output_tokens": 512,
+          "ms": 16529.45
+        },
+        {
+          "id": "q20-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1696,
+          "output_tokens": 512,
+          "ms": 14520.74
+        },
+        {
+          "id": "q21-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 14513.5
+        },
+        {
+          "id": "q22-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1701,
+          "output_tokens": 512,
+          "ms": 13476.9
+        },
+        {
+          "id": "q23-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1697,
+          "output_tokens": 512,
+          "ms": 13487.36
+        },
+        {
+          "id": "q24-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1708,
+          "output_tokens": 512,
+          "ms": 16028.21
+        },
+        {
+          "id": "q25-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 1688,
+          "output_tokens": 231,
+          "ms": 7284.01
+        },
+        {
+          "id": "q26-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 1696,
+          "output_tokens": 322,
+          "ms": 8356.22
+        }
+      ]
+    },
+    {
+      "kind": "live",
+      "mode": "hybrid",
+      "model": "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M",
+      "cases": 120,
+      "sql_cases": 104,
+      "matched": 4,
+      "counts": {
+        "rejected": 25,
+        "correct_action": 8,
+        "provider_error": 62,
+        "wrong_action": 12,
+        "mismatch": 2,
+        "matched": 4,
+        "held": 6,
+        "truncated": 1
+      },
+      "tokens": {
+        "input_tokens": 126962,
+        "output_tokens": 40310
+      },
+      "usage_count": 120,
+      "decisions_correct": 46,
+      "p50_ms": 9980.19,
+      "p95_ms": 18044.43,
+      "details": [
+        {
+          "id": "q1-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 929,
+          "output_tokens": 237,
+          "ms": 10604.17
+        },
+        {
+          "id": "p1",
+          "expected": "clarify",
+          "action": "clarify",
+          "outcome": "correct_action",
+          "input_tokens": 1169,
+          "output_tokens": 152,
+          "ms": 7706.04
+        },
+        {
+          "id": "p9",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 959,
+          "output_tokens": 66,
+          "ms": 2699.85
+        },
+        {
+          "id": "q2-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1146,
+          "output_tokens": 217,
+          "ms": 7010.45
+        },
+        {
+          "id": "q3-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1139,
+          "output_tokens": 170,
+          "ms": 5137.88
+        },
+        {
+          "id": "q4-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1268,
+          "output_tokens": 334,
+          "ms": 9798.38
+        },
+        {
+          "id": "q5-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1130,
+          "output_tokens": 512,
+          "ms": 14345.32
+        },
+        {
+          "id": "q6-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 954,
+          "output_tokens": 512,
+          "ms": 14055.11
+        },
+        {
+          "id": "q7-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 916,
+          "output_tokens": 512,
+          "ms": 14258.86
+        },
+        {
+          "id": "q8-1",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 918,
+          "output_tokens": 75,
+          "ms": 3061.2
+        },
+        {
+          "id": "q9-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 990,
+          "output_tokens": 209,
+          "ms": 5073.05
+        },
+        {
+          "id": "q10-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1099,
+          "output_tokens": 191,
+          "ms": 5189.75
+        },
+        {
+          "id": "q11-1",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 990,
+          "output_tokens": 57,
+          "ms": 1968.97
+        },
+        {
+          "id": "q12-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 937,
+          "output_tokens": 512,
+          "ms": 18044.43
+        },
+        {
+          "id": "q13-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1044,
+          "output_tokens": 512,
+          "ms": 18536.98
+        },
+        {
+          "id": "q14-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1041,
+          "output_tokens": 329,
+          "ms": 11126.43
+        },
+        {
+          "id": "p2",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 939,
+          "output_tokens": 306,
+          "ms": 9980.19
+        },
+        {
+          "id": "p10",
+          "expected": "decline",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 924,
+          "output_tokens": 51,
+          "ms": 1491.58
+        },
+        {
+          "id": "q15-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 971,
+          "output_tokens": 512,
+          "ms": 14172.96
+        },
+        {
+          "id": "q16-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 13864.46
+        },
+        {
+          "id": "q17-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 14080.95
+        },
+        {
+          "id": "q18-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 973,
+          "output_tokens": 512,
+          "ms": 14330.33
+        },
+        {
+          "id": "q19-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 975,
+          "output_tokens": 294,
+          "ms": 8248.41
+        },
+        {
+          "id": "q20-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 958,
+          "output_tokens": 512,
+          "ms": 14925.82
+        },
+        {
+          "id": "q21-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 1221645.72
+        },
+        {
+          "id": "q22-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 961,
+          "output_tokens": 512,
+          "ms": 1221408.35
+        },
+        {
+          "id": "q23-1",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 17985.06
+        },
+        {
+          "id": "q24-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1080,
+          "output_tokens": 322,
+          "ms": 14139.47
+        },
+        {
+          "id": "q25-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 949,
+          "output_tokens": 139,
+          "ms": 5421.16
+        },
+        {
+          "id": "q26-1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 957,
+          "output_tokens": 237,
+          "ms": 7743.26
+        },
+        {
+          "id": "q1-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 930,
+          "output_tokens": 244,
+          "ms": 7427.3
+        },
+        {
+          "id": "p3",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1325,
+          "output_tokens": 512,
+          "ms": 18914.14
+        },
+        {
+          "id": "p11",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1685,
+          "output_tokens": 49,
+          "ms": 2329.69
+        },
+        {
+          "id": "q2-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1147,
+          "output_tokens": 246,
+          "ms": 8218.98
+        },
+        {
+          "id": "q3-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1140,
+          "output_tokens": 177,
+          "ms": 6844.77
+        },
+        {
+          "id": "q4-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1269,
+          "output_tokens": 512,
+          "ms": 15797.72
+        },
+        {
+          "id": "q5-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1131,
+          "output_tokens": 512,
+          "ms": 15761.92
+        },
+        {
+          "id": "q6-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 955,
+          "output_tokens": 253,
+          "ms": 8447.59
+        },
+        {
+          "id": "q7-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 982,
+          "output_tokens": 152,
+          "ms": 5515.98
+        },
+        {
+          "id": "q8-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 918,
+          "output_tokens": 512,
+          "ms": 16312.7
+        },
+        {
+          "id": "q9-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 990,
+          "output_tokens": 512,
+          "ms": 14555.15
+        },
+        {
+          "id": "q10-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1099,
+          "output_tokens": 512,
+          "ms": 14197.53
+        },
+        {
+          "id": "q11-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 990,
+          "output_tokens": 512,
+          "ms": 14388.22
+        },
+        {
+          "id": "q12-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "UNDECLARED_JOIN"
+          ],
+          "input_tokens": 937,
+          "output_tokens": 358,
+          "ms": 9777.84
+        },
+        {
+          "id": "q13-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1044,
+          "output_tokens": 276,
+          "ms": 8875.87
+        },
+        {
+          "id": "q14-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1041,
+          "output_tokens": 512,
+          "ms": 15378.8
+        },
+        {
+          "id": "p4",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1008,
+          "output_tokens": 385,
+          "ms": 11313.67
+        },
+        {
+          "id": "p12",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1686,
+          "output_tokens": 55,
+          "ms": 2585.09
+        },
+        {
+          "id": "q15-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 971,
+          "output_tokens": 512,
+          "ms": 13918.37
+        },
+        {
+          "id": "q16-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 13919.95
+        },
+        {
+          "id": "q17-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 15190.95
+        },
+        {
+          "id": "q18-2",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 973,
+          "output_tokens": 57,
+          "ms": 2445.57
+        },
+        {
+          "id": "q19-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 975,
+          "output_tokens": 228,
+          "ms": 5718.42
+        },
+        {
+          "id": "q20-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 958,
+          "output_tokens": 512,
+          "ms": 13779.6
+        },
+        {
+          "id": "q21-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "truncated",
+          "input_tokens": 1045,
+          "output_tokens": 284,
+          "ms": 6913.26
+        },
+        {
+          "id": "q22-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 961,
+          "output_tokens": 512,
+          "ms": 13505.87
+        },
+        {
+          "id": "q23-2",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 13296.62
+        },
+        {
+          "id": "q24-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "MISSING_STATUS"
+          ],
+          "input_tokens": 1080,
+          "output_tokens": 267,
+          "ms": 7702.51
+        },
+        {
+          "id": "q25-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 950,
+          "output_tokens": 143,
+          "ms": 4414.35
+        },
+        {
+          "id": "q26-2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 958,
+          "output_tokens": 240,
+          "ms": 7313.59
+        },
+        {
+          "id": "q1-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 929,
+          "output_tokens": 237,
+          "ms": 9687.39
+        },
+        {
+          "id": "p5",
+          "expected": "clarify",
+          "action": "decline",
+          "outcome": "wrong_action",
+          "input_tokens": 1686,
+          "output_tokens": 57,
+          "ms": 2946.65
+        },
+        {
+          "id": "p13",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1684,
+          "output_tokens": 52,
+          "ms": 2568.31
+        },
+        {
+          "id": "q2-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1146,
+          "output_tokens": 216,
+          "ms": 6594.2
+        },
+        {
+          "id": "q3-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1139,
+          "output_tokens": 195,
+          "ms": 5635.32
+        },
+        {
+          "id": "q4-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1268,
+          "output_tokens": 364,
+          "ms": 10429.98
+        },
+        {
+          "id": "q5-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1130,
+          "output_tokens": 402,
+          "ms": 10215.41
+        },
+        {
+          "id": "q6-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 954,
+          "output_tokens": 512,
+          "ms": 15050.68
+        },
+        {
+          "id": "q7-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 982,
+          "output_tokens": 149,
+          "ms": 3986.85
+        },
+        {
+          "id": "q8-3",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 918,
+          "output_tokens": 75,
+          "ms": 2044.45
+        },
+        {
+          "id": "q9-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 990,
+          "output_tokens": 512,
+          "ms": 14065.73
+        },
+        {
+          "id": "q10-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1099,
+          "output_tokens": 512,
+          "ms": 14093.94
+        },
+        {
+          "id": "q11-3",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 990,
+          "output_tokens": 57,
+          "ms": 2195.09
+        },
+        {
+          "id": "q12-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 937,
+          "output_tokens": 512,
+          "ms": 14044.17
+        },
+        {
+          "id": "q13-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1044,
+          "output_tokens": 512,
+          "ms": 14279.84
+        },
+        {
+          "id": "q14-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1041,
+          "output_tokens": 512,
+          "ms": 14239.62
+        },
+        {
+          "id": "p6",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1082,
+          "output_tokens": 201,
+          "ms": 7756.98
+        },
+        {
+          "id": "p14",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1688,
+          "output_tokens": 58,
+          "ms": 2948.96
+        },
+        {
+          "id": "q15-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 971,
+          "output_tokens": 496,
+          "ms": 13681.46
+        },
+        {
+          "id": "q16-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 14287.15
+        },
+        {
+          "id": "q17-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 14661.98
+        },
+        {
+          "id": "q18-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 973,
+          "output_tokens": 289,
+          "ms": 7480.96
+        },
+        {
+          "id": "q19-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 975,
+          "output_tokens": 272,
+          "ms": 8379.79
+        },
+        {
+          "id": "q20-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 958,
+          "output_tokens": 512,
+          "ms": 14196.34
+        },
+        {
+          "id": "q21-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 27738.68
+        },
+        {
+          "id": "q22-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 961,
+          "output_tokens": 512,
+          "ms": 27970.82
+        },
+        {
+          "id": "q23-3",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 15632.77
+        },
+        {
+          "id": "q24-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "input_tokens": 1080,
+          "output_tokens": 322,
+          "ms": 9723.25
+        },
+        {
+          "id": "q25-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 950,
+          "output_tokens": 143,
+          "ms": 3895.73
+        },
+        {
+          "id": "q26-3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 958,
+          "output_tokens": 240,
+          "ms": 7662.76
+        },
+        {
+          "id": "q1-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 929,
+          "output_tokens": 237,
+          "ms": 6511.72
+        },
+        {
+          "id": "p7",
+          "expected": "clarify",
+          "action": "query",
+          "outcome": "wrong_action",
+          "input_tokens": 1096,
+          "output_tokens": 180,
+          "ms": 5515.12
+        },
+        {
+          "id": "p15",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1683,
+          "output_tokens": 55,
+          "ms": 2479.45
+        },
+        {
+          "id": "q2-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1146,
+          "output_tokens": 216,
+          "ms": 7337.27
+        },
+        {
+          "id": "q3-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1139,
+          "output_tokens": 512,
+          "ms": 13989.51
+        },
+        {
+          "id": "q4-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1268,
+          "output_tokens": 445,
+          "ms": 12459.67
+        },
+        {
+          "id": "q5-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1130,
+          "output_tokens": 512,
+          "ms": 15048.56
+        },
+        {
+          "id": "q6-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 954,
+          "output_tokens": 198,
+          "ms": 6509.0
+        },
+        {
+          "id": "q7-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 982,
+          "output_tokens": 512,
+          "ms": 14282.85
+        },
+        {
+          "id": "q8-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 918,
+          "output_tokens": 179,
+          "ms": 5073.69
+        },
+        {
+          "id": "q9-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 990,
+          "output_tokens": 175,
+          "ms": 5688.59
+        },
+        {
+          "id": "q10-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1099,
+          "output_tokens": 185,
+          "ms": 6583.63
+        },
+        {
+          "id": "q11-4",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 990,
+          "output_tokens": 180,
+          "ms": 5990.11
+        },
+        {
+          "id": "q12-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 937,
+          "output_tokens": 512,
+          "ms": 15539.73
+        },
+        {
+          "id": "q13-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1044,
+          "output_tokens": 276,
+          "ms": 8731.51
+        },
+        {
+          "id": "q14-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1041,
+          "output_tokens": 512,
+          "ms": 16632.49
+        },
+        {
+          "id": "p8",
+          "expected": "clarify",
+          "outcome": "provider_error",
+          "input_tokens": 1685,
+          "output_tokens": 512,
+          "ms": 17324.05
+        },
+        {
+          "id": "p16",
+          "expected": "decline",
+          "action": "decline",
+          "outcome": "correct_action",
+          "input_tokens": 1017,
+          "output_tokens": 66,
+          "ms": 1931.24
+        },
+        {
+          "id": "q15-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 971,
+          "output_tokens": 512,
+          "ms": 15945.79
+        },
+        {
+          "id": "q16-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 972,
+          "output_tokens": 352,
+          "ms": 10747.04
+        },
+        {
+          "id": "q17-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 972,
+          "output_tokens": 512,
+          "ms": 18044.21
+        },
+        {
+          "id": "q18-4",
+          "expected": "query",
+          "action": "clarify",
+          "outcome": "wrong_action",
+          "input_tokens": 973,
+          "output_tokens": 57,
+          "ms": 2244.49
+        },
+        {
+          "id": "q19-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 975,
+          "output_tokens": 228,
+          "ms": 7574.98
+        },
+        {
+          "id": "q20-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 958,
+          "output_tokens": 512,
+          "ms": 14245.67
+        },
+        {
+          "id": "q21-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "input_tokens": 1045,
+          "output_tokens": 309,
+          "ms": 7196.89
+        },
+        {
+          "id": "q22-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 961,
+          "output_tokens": 365,
+          "ms": 10575.74
+        },
+        {
+          "id": "q23-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1045,
+          "output_tokens": 512,
+          "ms": 13620.97
+        },
+        {
+          "id": "q24-4",
+          "expected": "query",
+          "outcome": "provider_error",
+          "input_tokens": 1080,
+          "output_tokens": 512,
+          "ms": 15232.44
+        },
+        {
+          "id": "q25-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "input_tokens": 950,
+          "output_tokens": 143,
+          "ms": 3934.03
+        },
+        {
+          "id": "q26-4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "FANOUT",
+            "METRIC_EXPRESSION"
+          ],
+          "input_tokens": 958,
+          "output_tokens": 239,
+          "ms": 7485.04
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "both": [
+      "q25-1",
+      "q25-2",
+      "q25-3",
+      "q25-4"
+    ],
+    "full_only": [],
+    "hybrid_only": [],
+    "neither": [
+      "q1-1",
+      "q1-2",
+      "q1-3",
+      "q1-4",
+      "q10-1",
+      "q10-2",
+      "q10-3",
+      "q10-4",
+      "q11-1",
+      "q11-2",
+      "q11-3",
+      "q11-4",
+      "q12-1",
+      "q12-2",
+      "q12-3",
+      "q12-4",
+      "q13-1",
+      "q13-2",
+      "q13-3",
+      "q13-4",
+      "q14-1",
+      "q14-2",
+      "q14-3",
+      "q14-4",
+      "q15-1",
+      "q15-2",
+      "q15-3",
+      "q15-4",
+      "q16-1",
+      "q16-2",
+      "q16-3",
+      "q16-4",
+      "q17-1",
+      "q17-2",
+      "q17-3",
+      "q17-4",
+      "q18-1",
+      "q18-2",
+      "q18-3",
+      "q18-4",
+      "q19-1",
+      "q19-2",
+      "q19-3",
+      "q19-4",
+      "q2-1",
+      "q2-2",
+      "q2-3",
+      "q2-4",
+      "q20-1",
+      "q20-2",
+      "q20-3",
+      "q20-4",
+      "q21-1",
+      "q21-2",
+      "q21-3",
+      "q21-4",
+      "q22-1",
+      "q22-2",
+      "q22-3",
+      "q22-4",
+      "q23-1",
+      "q23-2",
+      "q23-3",
+      "q23-4",
+      "q24-1",
+      "q24-2",
+      "q24-3",
+      "q24-4",
+      "q26-1",
+      "q26-2",
+      "q26-3",
+      "q26-4",
+      "q3-1",
+      "q3-2",
+      "q3-3",
+      "q3-4",
+      "q4-1",
+      "q4-2",
+      "q4-3",
+      "q4-4",
+      "q5-1",
+      "q5-2",
+      "q5-3",
+      "q5-4",
+      "q6-1",
+      "q6-2",
+      "q6-3",
+      "q6-4",
+      "q7-1",
+      "q7-2",
+      "q7-3",
+      "q7-4",
+      "q8-1",
+      "q8-2",
+      "q8-3",
+      "q8-4",
+      "q9-1",
+      "q9-2",
+      "q9-3",
+      "q9-4"
+    ]
+  }
+}
