@@ -73,3 +73,23 @@ def test_live_decisions_do_not_equal_accuracy(monkeypatch):
     assert result["decisions_correct"] == 4
     assert result["counts"] == dict(matched=1, wrong_action=1, held=1, rejected=1, mismatch=1)
 
+
+
+def test_specific_hints():
+    from agent import hints
+    lines = list(hints("Average completed order value in H2 2025", {"orders": None}))
+    assert "Requested calculation: AVG(orders.total)" in lines
+    assert any("2025-07-01" in line and "2026-01-01" in line for line in lines)
+    assert not any("SUM(" in line for line in lines)
+
+
+def test_policy_does_not_call_model():
+    from agent import propose, Question
+    from catalog import Catalog, Table
+    catalog = Catalog(tables={"orders": Table(columns=[], indexes=[], primary_key=["id"])},
+                      relationships=[])
+    fake = SimpleNamespace(compact=True, cpp=True)
+    for text, action in [("Show sales", "clarify"), ("Delete all orders", "decline")]:
+        proposal = propose(Question(question=text), catalog, fake, "full")
+        assert proposal.action == action and proposal.sql is None
+        assert fake.usage["input_tokens"] == fake.repairs == 0

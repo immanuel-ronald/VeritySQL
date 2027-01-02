@@ -1,0 +1,323 @@
+{
+  "measured_utc": "2027-01-02T07:22:46.143248+00:00",
+  "workers": 4,
+  "prompt_format": "compact",
+  "elapsed_seconds": 10.28,
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {
+      "kind": "live",
+      "mode": "full",
+      "model": "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M",
+      "cases": 12,
+      "sql_cases": 12,
+      "matched": 9,
+      "counts": {
+        "matched": 9,
+        "rejected": 3
+      },
+      "tokens": {
+        "input_tokens": 5089,
+        "output_tokens": 766
+      },
+      "usage_count": 12,
+      "decisions_correct": 12,
+      "p50_ms": 1190.56,
+      "p95_ms": 4330.37,
+      "details": [
+        {
+          "id": "library1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 323,
+          "output_tokens": 34,
+          "ms": 1863.45
+        },
+        {
+          "id": "library2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 747,
+          "output_tokens": 150,
+          "ms": 4330.37
+        },
+        {
+          "id": "library3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 319,
+          "output_tokens": 29,
+          "ms": 658.45
+        },
+        {
+          "id": "library4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 320,
+          "output_tokens": 29,
+          "ms": 890.38
+        },
+        {
+          "id": "library5",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 322,
+          "output_tokens": 52,
+          "ms": 1156.86
+        },
+        {
+          "id": "library6",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 321,
+          "output_tokens": 49,
+          "ms": 1190.56
+        },
+        {
+          "id": "library7",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 319,
+          "output_tokens": 43,
+          "ms": 1116.95
+        },
+        {
+          "id": "library8",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 325,
+          "output_tokens": 55,
+          "ms": 1312.65
+        },
+        {
+          "id": "library9",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 324,
+          "output_tokens": 47,
+          "ms": 1126.57
+        },
+        {
+          "id": "library10",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 707,
+          "output_tokens": 70,
+          "ms": 1721.59
+        },
+        {
+          "id": "library11",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 739,
+          "output_tokens": 147,
+          "ms": 3007.46
+        },
+        {
+          "id": "library12",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 323,
+          "output_tokens": 61,
+          "ms": 1407.77
+        }
+      ]
+    },
+    {
+      "kind": "live",
+      "mode": "hybrid",
+      "model": "Qwen2.5-Coder-1.5B-Instruct-Q4_K_M",
+      "cases": 12,
+      "sql_cases": 12,
+      "matched": 7,
+      "counts": {
+        "matched": 7,
+        "rejected": 3,
+        "held": 1,
+        "mismatch": 1
+      },
+      "tokens": {
+        "input_tokens": 4147,
+        "output_tokens": 746
+      },
+      "usage_count": 12,
+      "decisions_correct": 12,
+      "p50_ms": 1394.95,
+      "p95_ms": 4068.18,
+      "details": [
+        {
+          "id": "library1",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 244,
+          "output_tokens": 34,
+          "ms": 1934.7
+        },
+        {
+          "id": "library2",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 527,
+          "output_tokens": 134,
+          "ms": 4068.18
+        },
+        {
+          "id": "library3",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 280,
+          "output_tokens": 29,
+          "ms": 580.35
+        },
+        {
+          "id": "library4",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 278,
+          "output_tokens": 29,
+          "ms": 898.58
+        },
+        {
+          "id": "library5",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 216,
+          "output_tokens": 52,
+          "ms": 1153.09
+        },
+        {
+          "id": "library6",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 240,
+          "output_tokens": 43,
+          "ms": 992.93
+        },
+        {
+          "id": "library7",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 540,
+          "output_tokens": 61,
+          "ms": 1529.22
+        },
+        {
+          "id": "library8",
+          "expected": "query",
+          "action": "query",
+          "outcome": "held",
+          "issues": [
+            "UNDECLARED_JOIN",
+            "FANOUT"
+          ],
+          "repairs": 1,
+          "input_tokens": 575,
+          "output_tokens": 122,
+          "ms": 3036.31
+        },
+        {
+          "id": "library9",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 248,
+          "output_tokens": 48,
+          "ms": 1157.99
+        },
+        {
+          "id": "library10",
+          "expected": "query",
+          "action": "query",
+          "outcome": "rejected",
+          "repairs": 1,
+          "input_tokens": 509,
+          "output_tokens": 71,
+          "ms": 1747.26
+        },
+        {
+          "id": "library11",
+          "expected": "query",
+          "action": "query",
+          "outcome": "mismatch",
+          "repairs": 0,
+          "input_tokens": 236,
+          "output_tokens": 60,
+          "ms": 1394.95
+        },
+        {
+          "id": "library12",
+          "expected": "query",
+          "action": "query",
+          "outcome": "matched",
+          "repairs": 0,
+          "input_tokens": 254,
+          "output_tokens": 63,
+          "ms": 1450.67
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "both": [
+      "library1",
+      "library12",
+      "library3",
+      "library4",
+      "library5",
+      "library6",
+      "library9"
+    ],
+    "full_only": [
+      "library7",
+      "library8"
+    ],
+    "hybrid_only": [],
+    "neither": [
+      "library10",
+      "library11",
+      "library2"
+    ]
+  },
+  "dataset": "library",
+  "max_repairs": 1
+}

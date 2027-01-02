@@ -18,6 +18,12 @@ MODEL_SHA = "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
 SERVER_SHA = "6ac73346eb5f5f1b561ea5e15e33f1db6199ea00d85c093d8ba399024a752c40"
 
 
+if os.getenv("VERITY_SIZE") == "3B":
+    NAME = "Qwen2.5-Coder-3B-Instruct-Q4_K_M"
+    WEIGHTS = TOOLS / "qwen3b.gguf"
+    MODEL_SHA = "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7"
+
+
 def check(path, expected):
     with path.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != expected:
@@ -45,6 +51,10 @@ def install():
              "llama-b13895-bin-win-vulkan-x64.zip", archive, SERVER_SHA)
     with zipfile.ZipFile(archive) as z:
         z.extractall(SERVER.parent)
+    if os.getenv("VERITY_SIZE") == "3B":
+        return download("https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/"
+                        "f74adce6aa16316c625447af059dbebe4983757c/qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+                        WEIGHTS, MODEL_SHA)
     download("https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/"
              "f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
              WEIGHTS, MODEL_SHA)

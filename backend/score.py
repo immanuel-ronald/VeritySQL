@@ -12,7 +12,7 @@ from time import perf_counter
 import httpx
 
 from agent import ModelError, Provider, Question, propose
-from execution import run
+from execution import reviewer, run
 from guard import Rejected
 from main import engine, model_settings, read_catalog, root
 
@@ -45,7 +45,8 @@ def sample(cases, limit):
     return order[:limit]
 
 
-def score(cases, gold, catalog, provider=None, mode="full", audit=False):
+def score(cases, gold, catalog, provider=None, mode="full", audit=False, db=None):
+    db = engine if db is None else db
     outcomes = []
     for case in cases:
         start = perf_counter()
@@ -55,7 +56,8 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False):
             if provider is None:
                 action, sql = "query", case["sql"]
             else:
-                proposal = propose(Question(question=case["question"]), catalog, provider, mode)
+                proposal = propose(Question(question=case["question"]), catalog, provider, mode,
+                                   reviewer(db, catalog, case["question"]))
                 action, sql = proposal.action, proposal.sql
                 if audit:
                     item["sql"] = sql
@@ -66,7 +68,7 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False):
             elif action != "query":
                 item["outcome"] = "correct_action"
             else:
-                result = run(engine, catalog, sql, question=case["question"], execute=True)
+                result = run(db, catalog, sql, question=case["question"], execute=True)
                 if not result["executed"]:
                     item["outcome"] = "held"
                     item["issues"] = [f["code"] for f in result["semantic"]["findings"]]
@@ -87,6 +89,7 @@ def score(cases, gold, catalog, provider=None, mode="full", audit=False):
             if audit:
                 item["reason"] = str(exc)
         if provider:
+            item["repairs"] = getattr(provider, "repairs", 0)
             item.update(getattr(provider, "usage", {}))
         item["ms"] = round(1000 * (perf_counter() - start), 2)
         outcomes.append(item)

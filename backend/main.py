@@ -12,7 +12,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from catalog import Catalog, discover, routes
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
-from execution import run, Unavailable
+from execution import reviewer, run, Unavailable
 from guard import MAX_SQL, Rejected
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, create_engine, text
@@ -79,7 +79,8 @@ def draft(question: Question, mode: Literal["hybrid", "full"] = "hybrid") -> Pro
     try:
         with httpx.Client(timeout=60, trust_env=False) as client:
             provider = Provider(model_settings, client)
-            return propose(question, read_catalog(), provider, mode)
+            catalog = read_catalog()
+            return propose(question, catalog, provider, mode, reviewer(engine, catalog, question.question))
     except ModelError as exc:
         raise HTTPException(exc.status, str(exc)) from exc
 

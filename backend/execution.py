@@ -79,3 +79,14 @@ def run(engine, catalog, sql, *, execute=False, question=None):
         raise Unavailable("Database unavailable") from None
     except SQLAlchemyError:
         raise Unavailable("Database unavailable") from None
+
+
+def reviewer(engine, catalog, question):
+    """Return only guard feedback. Never expose database rows or driver errors."""
+    def review(sql):
+        try:
+            report = run(engine, catalog, sql, execute=False, question=question)
+        except Rejected as exc:
+            return str(exc) or "Invalid SQL"
+        return [issue["code"] for issue in report["semantic"]["findings"]]
+    return review

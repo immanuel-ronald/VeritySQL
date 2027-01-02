@@ -43,18 +43,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=120, choices=range(1,121), metavar="1..120")
     parser.add_argument("--workers", type=int, default=4, choices=range(1,5))
+    parser.add_argument("--library", action="store_true", help="Use separate library holdout")
     args = parser.parse_args()
     if os.getenv("VERITY_STORE") != "local" or model_settings.verity_provider != "llamacpp":
         parser.error("Requires local fixture and llama.cpp")
     cases = sample(json.loads((EVAL / "cases.json").read_text()), args.limit)
     gold = json.loads((EVAL / "expected.json").read_text())
-    catalog = read_catalog()
-    if retrieve("Completed orders by city", catalog)[1]["mode"] != "hybrid":
+    db = None
+    if args.library:
+        from library_fixture import fixture
+        db, catalog, cases, gold = fixture()
+        cases = cases[:args.limit]
+    else:
+        catalog = read_catalog()
+    if retrieve("Count books" if args.library else "Completed orders by city", catalog)[1]["mode"] != "hybrid":
         raise RuntimeError("Retrieval model unavailable")
     modes = ("full", "hybrid")
     results = {m: [] for m in modes}
     jobs = [(c, m) for i, c in enumerate(cases) for m in (modes if i % 2 == 0 else modes[::-1])]
-    audit = EVAL.parent / ".tools" / ("paired.jsonl" if args.limit==120 else "smoke.jsonl")
+    name = "library" if args.library else "phase11"
+    from re import sub
+    model = model_settings.verity_model or ""
+    suffix = {f"Qwen2.5-Coder-{size}-Instruct-Q4_K_M": size.lower() for size in ("3B", "1.5B")}
+    name += "-" + suffix.get(model, sub(r"[^a-zA-Z0-9._-]", "_", model))
+    if args.limit != 120:
+        name += "-smoke"
+    if model_settings.verity_format != "compact":
+        name += "-verbose"
+    audit = EVAL.parent / ".tools" / (name + ".jsonl")
     with httpx.Client(timeout=180, trust_env=False) as client:
         provider = Provider(model_settings, client)
         models = client.get("http://127.0.0.1:8091/v1/models", headers=provider.headers).raise_for_status().json()["data"]
@@ -64,7 +80,7 @@ def main():
         def request(job):
             case, mode = job
             worker = Provider(model_settings, client)
-            return score([case], gold, catalog, worker, mode, audit=True)["details"][0]
+            return score([case], gold, catalog, worker, mode, audit=True, db=db)["details"][0]
 
         start = perf_counter()
         with audit.open("w", encoding="utf-8") as log, ThreadPoolExecutor(args.workers) as pool:
@@ -78,7 +94,8 @@ def main():
                       prompt_format=model_settings.verity_format,
                       elapsed_seconds=round(perf_counter()-start, 2), seed=42, temperature=0,
                       runs=runs, paired=paired(runs))
-        path = EVAL / (("live.json" if provider.compact else "verbose.json") if args.limit == 120 else "smoke.json")
+        output.update(dataset="library" if args.library else "store", max_repairs=1)
+        path = EVAL / (name + ".json")
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(output, indent=2)+"\n")
         tmp.replace(path)

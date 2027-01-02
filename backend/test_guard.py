@@ -73,3 +73,41 @@ def test_api():
     for sql in ["select email from customers", "select body from reviews", "delete from orders"]:
         response = client.post("/sql/execute", json={"sql": sql})
         assert response.status_code == 422 and "psycopg" not in response.text
+
+
+@pytest.mark.parametrize("op", ["BETWEEN", "NOT BETWEEN"])
+def test_range_bounds(op):
+    validate(f"SELECT id FROM orders WHERE id {op} 1 AND 3", catalog)
+    with pytest.raises(Rejected):
+        validate(f"SELECT id FROM orders WHERE id {op} 1 AND random()", catalog)
+
+
+@pytest.mark.skipif(os.getenv("VERITY_STORE") != "local", reason="Requires local store")
+def test_examples():
+    from agent import EXAMPLES
+    schema = main.read_catalog()
+    for required, _, sql in EXAMPLES:
+        report = execution.run(main.engine, schema, sql, execute=True)
+        assert report["executed"] and set(report["tables"]) == required
+        if "2023" in sql:
+            report = execution.run(main.engine, schema, sql.replace("2024", "2025").replace("2023", "2024"), execute=True)
+        assert report["rows"]
+
+
+def test_repair_once():
+    from agent import Compact, Question, propose
+
+    class Fake:
+        def generate(self, messages):
+            self.usage = {"input_tokens": 12, "output_tokens": 5}
+            return Compact(action="query", answer="SELECT id FROM orders").expand()
+
+    fake = Fake()
+    reviews = []
+    def reject(sql):
+        reviews.append(sql)
+        return ["FANOUT"]
+
+    propose(Question(question="Order IDs"), catalog, fake, "full", reject)
+    assert len(reviews) == 1 and fake.repairs == 1
+    assert fake.usage == {"input_tokens": 24, "output_tokens": 10}

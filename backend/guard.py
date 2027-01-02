@@ -1,4 +1,5 @@
 """Restrict proposals to a small PostgreSQL reporting dialect."""
+from pglast.enums import A_Expr_Kind
 from pglast import ast, parse_sql, Error
 from pglast.stream import RawStream
 from pglast.visitors import Visitor
@@ -87,7 +88,10 @@ class Policy(Visitor):
             check_name(node.names, TYPES)
             require(not node.arrayBounds and not node.setof and not node.typmods)
         elif isinstance(node, ast.A_Expr):
-            require(not node.name or (len(node.name) == 1 and node.name[0].sval in OPERATORS))
+            if node.kind in (A_Expr_Kind.AEXPR_BETWEEN, A_Expr_Kind.AEXPR_NOT_BETWEEN):
+                require(len(node.rexpr) == 2)
+            else:
+                require(not node.name or (len(node.name) == 1 and node.name[0].sval in OPERATORS))
         elif isinstance(node, ast.SortBy):
             require(not node.useOp)
         elif isinstance(node, ast.SubLink):

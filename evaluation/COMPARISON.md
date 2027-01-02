@@ -54,6 +54,6 @@ values count. No model output on control questions was executed.
 The [initial run](verbose.json) used verbose metadata and a six-field answer.
 Both modes matched 4/104. 108 of 240 responses were incomplete, and the host
 paused during this run, so its latency is unsuitable for comparison.
-The [compact run](live.json) used SQL-like table definitions and a two-field
+The [compact run](phase10.json) used SQL-like table definitions and a two-field
 answer. Compare retrieval modes within each run. Across runs, both the input
 and output representation changed.

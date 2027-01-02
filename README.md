@@ -46,12 +46,29 @@ still vary with GPU batching. The compact protocol uses table definitions
 and explicit join predicates plus a two-field response. Setting VERITY_FORMAT
 to verbose uses the original metadata JSON and six-field response.
 
-Full runs overwrite [compact results](evaluation/live.json) or
-[verbose results](evaluation/verbose.json). A shorter run with --limit 3
-writes ignored evaluation/smoke.json. The latest detailed proposals for
-diagnosis are kept in ignored .tools/paired.jsonl. The Evaluation lab reads
-the compact report when the page opens. Compare approaches within a format,
-since both prompt representation and response schema changed across formats.
+## Phase 11 accuracy experiments
+
+See [the accuracy report](evaluation/PHASE11.md). The compact prompt includes
+schema-compatible examples, period bounds and relevant metric definitions.
+The proposal path can request one correction after a failed preflight. The
+normal validation and execution checks still apply. Each generation gets
+512 output tokens on llama.cpp. Token totals include the correction.
+
+For the larger local model set `$env:VERITY_SIZE = "3B"` before running the
+installer and launcher above. Stop the previous launcher first. The extra
+weights require 2.1 GB. In the benchmark terminal use
+`$env:VERITY_MODEL = "Qwen2.5-Coder-3B-Instruct-Q4_K_M"`.
+Run `backend/paired.py --library` with the same interpreter to create a
+separate local verity_library database on first use and score 12 questions.
+Only use this option with the dedicated development cluster.
+
+Reports are saved under evaluation/phase11-<size>.json or
+evaluation/library-<size>.json. Short runs add -smoke, verbose runs add
+-verbose. Detailed SQL stays in .tools/<report-name>.jsonl. To publish a
+completed paired store run to the Evaluation lab, copy the selected report
+to evaluation/live.json. The [Phase 10 report](evaluation/phase10.json)
+remains available separately.
+
 There are 26 query templates with four variants each, plus eight clarification
 and eight refusal controls. This is a development set used during retrieval tuning.
 
